@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageTitle = 'Links';
+const pageDescription = 'Friends & Projects.';
+
+const friends = [
+  {
+    name: 'DanArnoux',
+    avatar: 'https://img.danarnoux.com/misc/DanArnoux.webp',
+    url: 'https://danarnoux.com/',
+    desc: 'Engineer and researcher-in-training, sharing research notes, technical essays, and practical engineering workflows.',
+    tags: ['Research', 'Engineering', 'Notes'],
+  },
+  {
+    name: 'Kymi',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=Kymi',
+    url: 'https://danarnoux.com/',
+    desc: 'Builds AI art tooling and automation around Stable Diffusion and image workflows.',
+    tags: ['AI', 'Tools', 'Scripts'],
+  },
+  {
+    name: 'Herbert Skyper',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=Herbert',
+    url: 'https://danarnoux.com/',
+    desc: 'Interested in AI and operating systems; currently exploring databases, server systems, and high-performance computing.',
+    tags: ['AI', 'OS', 'HPC'],
+  },
+  {
+    name: 'nix',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=nix',
+    url: 'https://danarnoux.com/',
+    desc: 'All-round developer with early BSc & MSc degrees in Germany, strong in CS and physics, now focused on AI tooling.',
+    tags: ['AI', 'Full-Stack', 'Systems'],
+  },
+  {
+    name: 'kirintea',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=kirintea',
+    url: 'https://danarnoux.com/',
+    desc: 'Focused on AI model training and Stable Diffusion. Published multiple community-adopted models with high download counts.',
+    tags: ['AI', 'Model Training', 'Stable Diffusion'],
+  },
+  {
+    name: 'Ruhui Chen',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=Ruhui',
+    url: 'https://danarnoux.com/',
+    desc: 'Private developer with enterprise and public-sector experience. Most work is self-hosted and not publicly mirrored on GitHub.',
+    tags: ['Enterprise', 'Private Projects', 'Backend'],
+  },
+  {
+    name: 'dianfeng-junguan',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=dianfeng',
+    url: 'https://danarnoux.com/',
+    desc: 'Random dev majoring in IEEE. Codes at will, sometimes drafted into team contests.',
+    tags: ['IEEE', 'Contests', 'Developer'],
+  },
+  {
+    name: 'SilverTuanzi',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=SilverTuanzi',
+    url: 'https://danarnoux.com/',
+    desc: 'Sharing insights on Linux and Stable Diffusion, exploring automation and AI art workflows.',
+    tags: ['Linux', 'Stable Diffusion', 'Automation'],
+  },
+  {
+    name: 'RoL1n_SrP',
+    avatar: 'https://api.dicebear.com/9.x/thumbs/svg?seed=RoL1n',
+    url: 'https://danarnoux.com/',
+    desc: 'A personal tech blog sharing tutorials and hands-on experience, documenting every step of learning and tinkering.',
+    tags: ['Programming', 'DevOps', 'Config'],
+  },
+];
+
+const projects = [
+  {
+    name: 'CreInf',
+    avatar: 'https://api.dicebear.com/9.x/shapes/svg?seed=CreInf',
+    url: 'https://creatinf.com/',
+    desc: 'AI-assisted creative engineering tools and practical workflows.',
+    tags: ['Project', 'AI', 'Tools'],
+  },
+  {
+    name: 'fumigo',
+    avatar: 'https://api.dicebear.com/9.x/shapes/svg?seed=fumigo',
+    url: 'https://danarnoux.com/',
+    desc: 'A Japanese learning website that applies AI to personalize the learning experience.',
+    tags: ['Japanese', 'AI', 'Personalization'],
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main class="page-shell main-content links-shell">
+    <header class="page-header compact-header">
+      <h1 class="page-title">Links</h1>
+      <p class="page-description">Friends & Projects</p>
+    </header>
+
+    <section class="links-section">
+      <div class="links-section-header">
+        <h2>Friends</h2>
+        <nav class="links-pager" aria-label="Friends pages">
+          <span>1 / 2</span>
+          <a href="#projects">Next</a>
+        </nav>
+      </div>
+      <ul class="links-grid">
+        {friends.map((item) => (
+          <li class="link-card card-spotlight">
+            <a href={item.url} target="_blank" rel="noreferrer" class="link-card-inner">
+              <div class="link-card-top">
+                <img src={item.avatar} alt="" class="link-avatar" />
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.desc}</p>
+                </div>
+                <span class="link-visit">Visit</span>
+              </div>
+              <div class="link-tags">
+                {item.tags.map((tag) => <span>{tag}</span>)}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="links-section" id="projects">
+      <div class="links-section-header">
+        <h2>Projects</h2>
+      </div>
+      <ul class="links-grid links-grid-projects">
+        {projects.map((item) => (
+          <li class="link-card card-spotlight">
+            <a href={item.url} target="_blank" rel="noreferrer" class="link-card-inner">
+              <div class="link-card-top">
+                <img src={item.avatar} alt="" class="link-avatar" />
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.desc}</p>
+                </div>
+                <span class="link-visit">Visit</span>
+              </div>
+              <div class="link-tags">
+                {item.tags.map((tag) => <span>{tag}</span>)}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+.compact-header {
+  margin-bottom: 2rem;
+  padding-top: 1.25rem;
+}
+
+.links-shell {
+  max-width: 76rem;
+}
+
+.links-section {
+  margin-bottom: 3rem;
+}
+
+.links-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.links-section-header h2 {
+  font-size: 0.8125rem;
+  color: var(--color-text-tertiary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.links-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid rgba(39, 39, 42, 0.9);
+  border-radius: 1rem;
+  background: rgba(9, 9, 11, 0.54);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.links-pager a {
+  color: var(--color-text);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.links-pager a:hover {
+  color: var(--color-gold-mid);
+  transform: translateX(2px);
+}
+
+html.light .links-pager {
+  border-color: rgba(228, 228, 231, 0.9);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .links-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .links-grid-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.link-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: rgba(18, 18, 21, 0.72);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, box-shadow 0.24s;
+  overflow: hidden;
+}
+
+html.light .link-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(228, 228, 231, 0.9);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.05);
+}
+
+.link-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.32);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2);
+}
+
+.link-card-inner {
+  display: block;
+  height: 100%;
+  padding: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-card-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.link-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid rgba(113, 113, 122, 0.45);
+}
+
+.link-card h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.link-card p {
+  margin-top: 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.65;
+}
+
+.link-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.link-visit::after {
+  content: "\2197";
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+html.light .link-visit {
+  border-color: rgba(212, 212, 216, 0.95);
+  background: rgba(250, 250, 250, 0.88);
+}
+
+.link-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+}
+
+.link-tags span {
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(63, 63, 70, 0.8);
+  border-radius: 0.45rem;
+  background: rgba(63, 63, 70, 0.54);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+html.light .link-tags span {
+  border-color: rgba(228, 228, 231, 0.95);
+  background: rgba(244, 244, 245, 0.88);
+}
+
+@media (max-width: 759px) {
+  .links-section-header {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .links-pager {
+    padding: 0.5rem 0.75rem;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .link-card p {
+    margin-top: 0.75rem;
+  }
+}
+</style>

@@ -217,7 +217,7 @@ function initCardSpotlight() {
     document.addEventListener('pointermove', (e) => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
 
-        const card = e.target.closest('.post-card');
+        const card = e.target.closest('.post-card, .link-card');
         if (!card) return;
 
         const rect = card.getBoundingClientRect();
@@ -261,14 +261,78 @@ function initScrollReveal() {
 
 // ===== Theme Toggle =====
 function initThemeToggle() {
-    const themeToggle = document.getElementById('theme-toggle');
-    if (!themeToggle) return;
+    const toggles = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+    if (!toggles.length) return;
 
-    themeToggle.addEventListener('click', () => {
+    const setTheme = (event) => {
         const root = document.documentElement;
-        const isLight = root.classList.toggle('light');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        const x = event?.clientX ?? window.innerWidth - 64;
+        const y = event?.clientY ?? 32;
+        const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+        const toggle = () => {
+            const isLight = root.classList.toggle('light');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        };
+
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            toggle();
+            return;
+        }
+
+        root.classList.add('theme-vt');
+        const transition = document.startViewTransition(toggle);
+        transition.ready.then(() => {
+            document.documentElement.animate(
+                {
+                    clipPath: [
+                        `circle(0px at ${x}px ${y}px)`,
+                        `circle(${endRadius}px at ${x}px ${y}px)`
+                    ],
+                },
+                {
+                    duration: 520,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    pseudoElement: '::view-transition-new(root)',
+                }
+            );
+        }).finally(() => {
+            window.setTimeout(() => root.classList.remove('theme-vt'), 560);
+        });
+    };
+
+    toggles.forEach((themeToggle) => {
+        if (themeToggle.dataset.bound === 'true') return;
+        themeToggle.dataset.bound = 'true';
+        themeToggle.addEventListener('click', setTheme);
     });
+}
+
+// ===== Back To Top =====
+function initBackToTop() {
+    const button = document.querySelector('.back-to-top');
+    const progress = document.querySelector('.back-to-top-progress');
+    if (!button || !progress) return;
+
+    const radius = 18;
+    const circumference = 2 * Math.PI * radius;
+    progress.style.strokeDasharray = `${circumference}`;
+
+    const update = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / max));
+        progress.style.strokeDashoffset = `${circumference * (1 - ratio)}`;
+        button.classList.toggle('is-visible', scrollTop > 420);
+    };
+
+    button.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 }
 
 // ===== Dots Band Animation =====
@@ -371,4 +435,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initCardSpotlight();
     initScrollReveal();
     initDotsBand();
+    initBackToTop();
 });

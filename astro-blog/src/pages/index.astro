@@ -10,16 +10,28 @@ const allPosts = await getCollection('blog');
 const latestPosts = allPosts
     .filter(post => !post.data.draft)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 4);
+    .slice(0, 6);
+
+const postViews: Record<string, number> = {
+    'matlab-2025a-mcp-claude-code-codex-cn': 233,
+    'matlab-2025a-mcp-claude-code-codex-en': 44,
+    'chatgpt-image-2-0-review-cn': 49,
+    'chatgpt-image-2-0-review-en': 19,
+    'im-not-dead-just-busy-cn': 49,
+    'im-not-dead-just-busy-en': 13,
+};
+
+const visibleTags = (tags: string[]) => tags.slice(0, 3);
+const extraTagCount = (tags: string[]) => Math.max(tags.length - 3, 0);
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
     <!-- Main Content -->
-    <main class="page-shell main-content" id="home">
+    <main class="page-shell main-content home-shell" id="home">
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80" alt="Hero Image">
+                <img src="https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp" alt="Homepage wallpaper">
                 <div class="hero-overlay"></div>
             </div>
         </section>
@@ -28,22 +40,22 @@ const latestPosts = allPosts
         <section class="intro-section stagger-2">
             <div class="intro-left">
                 <div class="brand-wordmark-large stagger-3">
-                    <svg class="brand-mark-large" viewBox="0 0 24 24" fill="none">
+                    <svg class="brand-mark-large" viewBox="0 0 120 100" fill="none">
                         <defs>
-                            <linearGradient id="brand-mark-gold-large" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#b47e24;stop-opacity:1" />
-                                <stop offset="50%" style="stop-color:#e2be6e;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#966616;stop-opacity:1" />
+                            <linearGradient id="brand-mark-gold-large" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#b47e24"></stop>
+                                <stop offset="0.55" stop-color="#e2be6e"></stop>
+                                <stop offset="1" stop-color="#966616"></stop>
                             </linearGradient>
                         </defs>
-                        <path d="M12 2 L12 12 L22 12" fill="none" stroke="url(#brand-mark-gold-large)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="brand-mark-path" d="M 40 12 C 33 32, 31 56, 33 74 C 34 80, 39 81.5, 41.5 76 C 46 57, 46 32, 44 16 C 43.5 11, 48 9, 54 11.5 C 76 19, 90 42, 81 63 C 74 77, 58 83, 47 79 C 52 82, 62 84, 74 80 C 88 75, 100 74, 110 70" stroke="url(#brand-mark-gold-large)"/>
                     </svg>
                     <h1 class="title-text">Dan's</h1>
                     <h1 class="title-text-italic">Blog</h1>
                 </div>
 
                 <p class="intro-description">
-                    A personal blog about research, engineering workflows, and reproducible long-form writing. 涵盖编程、技术笔记和工程实践。
+                    Notes on engineering, systems, and long-form writing.
                 </p>
 
                 <div class="intro-tags">
@@ -58,20 +70,18 @@ const latestPosts = allPosts
                 </div>
 
                 <div class="social-links">
-                    <a href="https://github.com" target="_blank" class="icon-button" aria-label="GitHub">
+                    <a href="https://github.com/Dancncn" target="_blank" class="icon-button" aria-label="GitHub">
                         <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
                             <path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1 1.6.7 2 1.3.9.2 1.8.4 2.7.1.1-.7.4-1.3.7-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.2 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.9 0c2.2-1.4 3.2-1.1 3.2-1.1.6 1.7.2 2.9.1 3.2.7.8 1.1 1.9 1.1 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A12 12 0 0 0 12 .3"></path>
                         </svg>
                     </a>
-                    <a href="https://instagram.com" target="_blank" class="icon-button" aria-label="Instagram">
+                    <a href="https://space.bilibili.com/435440676?spm_id_from=333.1007.0.0" target="_blank" class="icon-button" aria-label="Bilibili">
                         <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
-                            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"></path>
+                            <path d="M7.4 2.8a1 1 0 0 1 1.4 0L12 6l3.2-3.2a1 1 0 1 1 1.4 1.4L14.5 6.3h3.8A3.7 3.7 0 0 1 22 10v8.3A3.7 3.7 0 0 1 18.3 22H5.7A3.7 3.7 0 0 1 2 18.3V10a3.7 3.7 0 0 1 3.7-3.7h3.8L7.4 4.2a1 1 0 0 1 0-1.4ZM5.7 8.3A1.7 1.7 0 0 0 4 10v8.3c0 .9.8 1.7 1.7 1.7h12.6c.9 0 1.7-.8 1.7-1.7V10c0-.9-.8-1.7-1.7-1.7H5.7Zm1.8 3a1 1 0 0 1 1 1v3.4a1 1 0 1 1-2 0v-3.4a1 1 0 0 1 1-1Zm9 0a1 1 0 0 1 1 1v3.4a1 1 0 1 1-2 0v-3.4a1 1 0 0 1 1-1Z"></path>
                         </svg>
                     </a>
-                    <a href="https://space.bilibili.com" target="_blank" class="icon-button" aria-label="Bilibili">
-                        <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
-                            <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"></path>
-                        </svg>
+                    <a href="https://creatinf.com/" target="_blank" class="icon-button" aria-label="CreatInf">
+                        <span class="infinity-icon">∞</span>
                     </a>
                 </div>
             </div>
@@ -124,9 +134,10 @@ const latestPosts = allPosts
                 {latestPosts.map(post => (
                     <li class="post-card">
                         <div class="post-tags">
-                            {post.data.tags.map(tag => (
+                            {visibleTags(post.data.tags).map(tag => (
                                 <a href={`/tags/${tag}`} class="post-tag">{tag}</a>
                             ))}
+                            {extraTagCount(post.data.tags) > 0 && <span class="tag-more">+{extraTagCount(post.data.tags)}</span>}
                         </div>
                         <a href={`/blog/${post.slug}`} class="post-link">
                             <div class="post-meta">
@@ -137,6 +148,14 @@ const latestPosts = allPosts
                                         day: 'numeric'
                                     })}
                                 </time>
+                                <span aria-hidden="true">·</span>
+                                <span class="post-views" aria-label={`${postViews[post.slug] ?? 0} views`}>
+                                    <svg viewBox="0 0 24 24" class="icon-xs" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"></circle>
+                                    </svg>
+                                    {postViews[post.slug] ?? 0}
+                                </span>
                             </div>
                             <h3 class="post-title">{post.data.title}</h3>
                             <p class="post-excerpt">{post.data.description}</p>

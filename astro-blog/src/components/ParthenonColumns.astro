@@ -1,0 +1,32 @@
+---
+import ColumnSvg from './ColumnSvg.astro';
+
+const sparkStyles = [
+  'left:46%;top:18%;animation-delay:0s;animation-duration:4.1s',
+  'left:58%;top:30%;animation-delay:1.4s;animation-duration:3.3s',
+  'left:38%;top:43%;animation-delay:2.6s;animation-duration:4.6s',
+  'left:52%;top:56%;animation-delay:0.8s;animation-duration:3.7s',
+  'left:61%;top:68%;animation-delay:3.2s;animation-duration:4.2s',
+  'left:43%;top:79%;animation-delay:1.9s;animation-duration:3.5s',
+];
+---
+
+<div class="parthenon-grp parthenon-grp-left" aria-hidden="true">
+  <div class="pc-column pc-near">
+    <ColumnSvg />
+    {sparkStyles.map((style) => <i class="pc-spark" style={style}></i>)}
+  </div>
+  <div class="pc-column pc-far">
+    <ColumnSvg />
+  </div>
+</div>
+
+<div class="parthenon-grp parthenon-grp-right" aria-hidden="true">
+  <div class="pc-column pc-near">
+    <ColumnSvg />
+    {sparkStyles.map((style) => <i class="pc-spark" style={style}></i>)}
+  </div>
+  <div class="pc-column pc-far">
+    <ColumnSvg />
+  </div>
+</div>
