@@ -13,13 +13,13 @@ export type FriendLink = {
 
 export const links: FriendLink[] = [
 	{
-		name: 'DanArnoux',
+		name: 'Saika',
 		kind: 'github',
-		github: 'Dancncn',
-		url: 'https://github.com/Dancncn',
+		github: 'SaikaYumu',
+		url: 'https://github.com/SaikaYumu',
 		bilibili: 'https://space.bilibili.com/435440676',
 		description:
-			'Engineer and researcher-in-training, sharing research notes, technical essays, and practical engineering workflows.',
+			'Personal technical notes, build logs, and practical engineering workflows.',
 		tags: ['Research', 'Engineering', 'Notes'],
 		status: 'active',
 	},

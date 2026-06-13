@@ -55,7 +55,7 @@ Windows 和 Linux 都是操作系统，不是编程语言。你可以这样理�
 
 路径你可以继续理解成地址和门牌号。程序去找文件，其实就是在问“它具体放哪儿了”。
 
-比如 `C:\Users\Dan\Desktop\learning\hello.txt`，这是完整门牌号；你在终端里用 `cd`，就是先把自己走到正确楼层，再去拿文件。
+比如 `C:\Users\Saika\Desktop\learning\hello.txt`，这是完整门牌号；你在终端里用 `cd`，就是先把自己走到正确楼层，再去拿文件。
 
 这里有个很常见的小坑：路径里不是说中文一定不行，但在一些工具链、编码设置、老库或命令行组合里，中文目录名偶尔会出幺蛾子。为了少踩坑，平时尽量用英文路径名会更稳，比如 `test`、`folder`、`project`、`data`、`output` 这种短词就很好用。
 
@@ -65,7 +65,7 @@ Windows 和 Linux 都是操作系统，不是编程语言。你可以这样理�
 
 **什么是相对路径**
 
-相对路径是“相对于你当前所在目录”的写法。绝对路径像 `C:\Users\Dan\Desktop\learning\hello.txt`，一步到位；相对路径像 `.\hello.txt` 或 `data\input.txt`，默认从你当前站的位置出发。
+相对路径是“相对于你当前所在目录”的写法。绝对路径像 `C:\Users\Saika\Desktop\learning\hello.txt`，一步到位；相对路径像 `.\hello.txt` 或 `data\input.txt`，默认从你当前站的位置出发。
 
 相对路径报错最常见的原因，不是文件不存在，而是你站错目录了。你以为自己在 `learning`，其实终端还停在上一级，这时候路径当然会找不到。
 
@@ -151,12 +151,12 @@ Python 最大的优势是反馈快。你写几行就能看到结果，这对新�
 变量这件事可以当成“给数据起名字”，名字清楚，代码就好读。
 
 ```python
-name = "Dan"
+name = "Saika"
 age = 18
 print(name, age)
 ```
 
-运行后你应该看到一行输出，比如 `Dan 18`。
+运行后你应该看到一行输出，比如 `Saika 18`。
 
 `print()` 是输出，`input()` 是输入。`input()` 拿到的是字符串，想做数字运算要先 `int()`。
 

@@ -4,7 +4,7 @@ description: "详细分析在 Cloudflare Pages 中将 *.pages.dev 重定向到�
 pubDate: 2026-03-20
 updatedDate: 2026-03-20
 lang: "cn"
-author: "Dan"
+author: "Saika"
 group: "cloudflare-pages-gsc-migration-redirect-fix"
 tags: ["Cloudflare", "SEO", "GSC","guide", "CN"]
 ---
@@ -18,15 +18,15 @@ tags: ["Cloudflare", "SEO", "GSC","guide", "CN"]
 将网站从 `*.pages.dev` 迁移到自定义域名时，SEO 权重传递是关键问题。按照官方文档，最理想的方式是使用 301 永久重定向，让 Google 知道原 URL 已永久迁移到新地址，从而将排名权重传递给新域名。
 
 本次场景：
-- 源站：`https://dansblog.pages.dev`
-- 目标：`https://danarnoux.com`
+- 源站：`https://saika-blog.pages.dev`
+- 目标：`https://saikayumu.github.io/DansBlog`
 - 期望：浏览器和搜索引擎均返回 301 状态码
 
 ## 3. 问题现象
 
 配置重定向后，实际测试发现：
 
-1. **浏览器访问正常** - 输入 `dansblog.pages.dev/any-path` 会自动跳转到 `danarnoux.com/any-path`，跳转过程无感知
+1. **浏览器访问正常** - 输入 `saika-blog.pages.dev/any-path` 会自动跳转到 `saikayumu.github.io/DansBlog/any-path`，跳转过程无感知
 2. **GSC 报错** - Google Search Console 提示大量 URL 返回非 301 状态码，无法完成迁移验证
 3. **cURL 测试异常** - 部分工具检测到的状态码与预期不符
 
@@ -39,7 +39,7 @@ tags: ["Cloudflare", "SEO", "GSC","guide", "CN"]
 尝试在 `public/_redirects` 中配置：
 
 ```
-https://dansblog.pages.dev/* https://danarnoux.com/:splat 301
+https://saika-blog.pages.dev/* https://saikayumu.github.io/DansBlog/:splat 301
 ```
 
 **结果**：浏览器跳转正常，但 GSC 仍无法识别。
@@ -124,7 +124,7 @@ https://developers.cloudflare.com/pages/platform/how-pages-works/
 
 进入 Cloudflare Dashboard：
 
-- 选择你的域名（如 `danarnoux.com`）
+- 选择你的域名（如 `saikayumu.github.io`）
 - 左侧进入：**Rules → Redirect Rules**
 - 切换到 **Bulk Redirects**
 
@@ -152,8 +152,8 @@ https://developers.cloudflare.com/pages/platform/how-pages-works/
 
 | 字段                  | 值                             |
 | --------------------- | ------------------------------ |
-| Source URL            | `https://dansblog.pages.dev/*` |
-| Target URL            | `https://danarnoux.com/<matched-path>`     |
+| Source URL            | `https://saika-blog.pages.dev/*` |
+| Target URL            | `https://saikayumu.github.io/DansBlog/<matched-path>`     |
 | Status                | 301（或先用 302 测试）         |
 | Preserve query string | 可选                           |
 | Subpath matching      | ON                             |
@@ -242,12 +242,12 @@ Bulk Redirects 与 _redirects 的本质区别：
 
 ### 6.2 cURL 测试
 ```bash
-curl -I https://dansblog.pages.dev/blog/test
-# 应返回 301 + Location: https://danarnoux.com/blog/test
+curl -I https://saika-blog.pages.dev/blog/test
+# 应返回 301 + Location: https://saikayumu.github.io/DansBlog/blog/test
 ```
 
 ### 6.3 GSC 验证
-在 Google Search Console 中重新验证迁移，成功后应该会出现一个提示 **此网站目前正在迁移到 [danarnoux.com](https://search.google.com/search-console?resource_id=sc-domain%3Adanarnoux.com)**。
+在 Google Search Console 中重新验证迁移，成功后应该会出现一个提示 **此网站目前正在迁移到 [saikayumu.github.io](https://search.google.com/search-console?resource_id=sc-domain%3Asaikayumu.github.io)**。
 
 ## 7. 总结
 

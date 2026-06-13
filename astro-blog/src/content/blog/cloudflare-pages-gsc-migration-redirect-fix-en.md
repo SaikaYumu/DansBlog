@@ -4,7 +4,7 @@ description: "A detailed analysis of why Google Search Console fails to recogniz
 pubDate: 2026-03-20
 updatedDate: 2026-03-20
 lang: "en"
-author: "Dan"
+author: "Saika"
 group: "cloudflare-pages-gsc-migration-redirect-fix"
 tags: ["Cloudflare", "SEO", "GSC","guide", "EN"]
 ---
@@ -18,15 +18,15 @@ When I migrated my site to a new domain using GSC, I ran into a frustrating issu
 When moving a site from `*.pages.dev` to a custom domain, passing SEO ranking is the key concern. According to the official docs, the ideal approach is using 301 permanent redirects, so Google knows the original URL has permanently moved to the new address and passes the ranking authority over.
 
 Here's the scenario:
-- Source: `https://dansblog.pages.dev`
-- Target: `https://danarnoux.com`
+- Source: `https://saika-blog.pages.dev`
+- Target: `https://saikayumu.github.io/DansBlog`
 - Expected: Both browser and search engines receive 301 status code
 
 ## The Problem
 
 After configuring redirects, testing revealed:
 
-1. **Browser works fine** - Visiting `dansblog.pages.dev/any-path` automatically redirects to `danarnoux.com/any-path`, seamless for users
+1. **Browser works fine** - Visiting `saika-blog.pages.dev/any-path` automatically redirects to `saikayumu.github.io/DansBlog/any-path`, seamless for users
 2. **GSC error** - Google Search Console reports many URLs returning non-301 status codes, migration verification fails
 3. **cURL test oddities** - Some tools detect status codes that don't match expectations
 
@@ -39,7 +39,7 @@ Very strange: user access works perfectly, but Google just won't acknowledge it.
 Tried configuring in `public/_redirects`:
 
 ```
-https://dansblog.pages.dev/* https://danarnoux.com/:splat 301
+https://saika-blog.pages.dev/* https://saikayumu.github.io/DansBlog/:splat 301
 ```
 
 **Result**: Browser redirect works, but GSC still doesn't recognize it.
@@ -123,7 +123,7 @@ Important: Bulk Redirects has a **two-step structure**:
 
 Go to Cloudflare Dashboard:
 
-- Select your domain (e.g., `danarnoux.com`)
+- Select your domain (e.g., `saikayumu.github.io`)
 - On the left sidebar: **Rules → Redirect Rules**
 - Switch to **Bulk Redirects** tab
 
@@ -147,8 +147,8 @@ Add one rule:
 
 | Field | Value |
 |-------|-------|
-| Source URL | `https://dansblog.pages.dev/*` |
-| Target URL | `https://danarnoux.com/<matched-path>` |
+| Source URL | `https://saika-blog.pages.dev/*` |
+| Target URL | `https://saikayumu.github.io/DansBlog/<matched-path>` |
 | Status | 301 (or use 302 for testing first) |
 | Preserve query string | Optional |
 | Subpath matching | ON |
@@ -231,12 +231,12 @@ Visit the original URL directly to confirm redirect works.
 
 ### 2. cURL Test
 ```bash
-curl -I https://dansblog.pages.dev/blog/test
-# Should return 301 + Location: https://danarnoux.com/blog/test
+curl -I https://saika-blog.pages.dev/blog/test
+# Should return 301 + Location: https://saikayumu.github.io/DansBlog/blog/test
 ```
 
 ### 3. GSC Verification
-In Google Search Console, re-verify the migration. After success, you should see a prompt: **This site is currently being migrated to [danarnoux.com]**.
+In Google Search Console, re-verify the migration. After success, you should see a prompt: **This site is currently being migrated to [saikayumu.github.io]**.
 
 ## Conclusion
 

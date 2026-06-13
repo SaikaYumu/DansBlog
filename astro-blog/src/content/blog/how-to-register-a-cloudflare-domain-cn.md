@@ -4,7 +4,7 @@ description: "详细教程：一步一步教你如何在 Cloudflare 注册域名
 pubDate: 2026-03-08
 updatedDate: 2026-03-08
 lang: "cn"
-author: "Dan"
+author: "Saika"
 group: "how-to-register-a-cloudflare-domain"
 tags: ["Cloudflare", "Domain", "guide", "CN"]
 ---
@@ -97,7 +97,7 @@ Cloudflare唯一存在一点不足，那就是不支持国内工信部备案，�
 
 ![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step1.png)
 
-搜索你需要的域名，我们以danarnoux为例，可以看到有很多后缀的域名
+搜索你需要的域名，我们以 saika 为例，可以看到有很多后缀的域名
 
 ![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step2.png)
 

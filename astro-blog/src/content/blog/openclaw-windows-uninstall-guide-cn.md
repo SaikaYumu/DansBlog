@@ -4,7 +4,7 @@ description: "简单几步教你如何在 Windows 上完全卸载 OpenClaw，包
 pubDate: 2026-03-16
 updatedDate: 2026-03-16
 lang: "cn"
-author: "Dan"
+author: "Saika"
 group: "openclaw-windows-setup-guide"
 tags: ["OpenClaw", "Uninstall", "Tutorial"]
 ---

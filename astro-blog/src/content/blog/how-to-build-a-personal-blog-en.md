@@ -193,7 +193,7 @@ npm -v
 
 ```text
 # example
-C:\Users\Dan>node -v
+C:\Users\Saika>node -v
 v24.13.0
 ```
 
@@ -279,7 +279,7 @@ Choose your project name and select **Use blog template**.
 2. After project creation, when terminal is ready again (cursor blinking), continue.
 
 ```text
-C:\Users\Dan>
+C:\Users\Saika>
 ```
 
 3. Enter your project folder and install dependencies:
@@ -377,7 +377,7 @@ My recommendation: keep repository name simple and lowercase, which helps avoid 
 If you want to learn from my current project structure directly, quickest way:
 
 ```bash
-git clone https://github.com/Dancncn/DansBlog.git
+git clone https://github.com/SaikaYumu/DansBlog.git
 cd DansBlog
 npm install
 npm run dev
@@ -387,7 +387,7 @@ After local startup, open `http://localhost:4321/`.
 
 Project link:
 
-[https://github.com/Dancncn/DansBlog](https://github.com/Dancncn/DansBlog)
+[https://github.com/SaikaYumu/DansBlog](https://github.com/SaikaYumu/DansBlog)
 
 If this tutorial or project helps you, I would really appreciate a `Star` on the repo.
 
@@ -603,7 +603,7 @@ Online validation checklist:
 - Renaming the project usually changes the subdomain prefix.
 - If you want your own domain, you usually need to purchase one first.
 - Cloudflare Pages supports custom domain binding directly in project settings.
-- Regarding domain acquisition and setup, please consult the guide on **[How to Register a Cloudflare Domain](https://danarnoux.com/blog/how-to-register-a-cloudflare-domain-en/)**, which includes a video tutorial.
+- Regarding domain acquisition and setup, please consult the guide on **[How to Register a Cloudflare Domain](https://saikayumu.github.io/DansBlog/blog/how-to-register-a-cloudflare-domain-en/)**, which includes a video tutorial.
 
 ### Accessibility for International & Mainland China Users
 

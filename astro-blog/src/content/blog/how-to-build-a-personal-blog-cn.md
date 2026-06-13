@@ -186,7 +186,7 @@ npm -v
 
 ```
 #example
-C:\Users\Dan>node -v
+C:\Users\Saika>node -v
 v24.13.0
 ```
 
@@ -272,7 +272,7 @@ npm create astro@latest
 2.项目创建好后，也就是当你的可以输入了，例如出现了例如，这边有个光标一直在闪
 
 ```
-C:\Users\Dan>
+C:\Users\Saika>
 ```
 
 3.接下来你cd进你的项目，例如我的项目文件夹叫做astro-blog，所以我在命令行内输入。cd进入对应文件夹后就安装依赖就行了，大概率不需要换源，既然您能看到我的博客网站了，那您的网络环境应该是满足条件的。
@@ -370,7 +370,7 @@ git push -u origin main
 如果你是想直接参考我这套项目结构来学习，最快方式就是先把我的仓库 clone 到本地：
 
 ```
-git clone https://github.com/Dancncn/DansBlog.git
+git clone https://github.com/SaikaYumu/DansBlog.git
 cd DansBlog
 npm install
 npm run dev
@@ -380,7 +380,7 @@ npm run dev
 
 项目地址也放在这里，方便你直接点开：
 
-[https://github.com/Dancncn/DansBlog](https://github.com/Dancncn/DansBlog)
+[https://github.com/SaikaYumu/DansBlog](https://github.com/SaikaYumu/DansBlog)
 
 如果这篇教程或这个项目对你有帮助，欢迎顺手点个 `Star`，这对我真的很有鼓励作用。
 
@@ -525,7 +525,7 @@ jobs:
    - `Production branch`: `main`
 6. 点击部署，等构建完成后先用 `xxx.pages.dev` 域名访问。
 
-第一次部署建议先别急着绑定自定义域名，先把默认域名验收跑通，排错成本最低。对于域名购买以及配置教程，请参考[如何注册一个cloudflare域名](https://danarnoux.com/blog/how-to-register-a-cloudflare-domain-cn/)，附带视频教程。
+第一次部署建议先别急着绑定自定义域名，先把默认域名验收跑通，排错成本最低。对于域名购买以及配置教程，请参考[如何注册一个cloudflare域名](https://saikayumu.github.io/DansBlog/blog/how-to-register-a-cloudflare-domain-cn/)，附带视频教程。
 
 ### 必踩坑：base 路径导致样式丢失（以及如何修）
 

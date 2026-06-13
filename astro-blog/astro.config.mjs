@@ -82,7 +82,9 @@ const isGitHubPages = Boolean(process.env.GITHUB_ACTIONS) || process.env.DEPLOY_
 const isProduction = process.env.NODE_ENV === 'production';
 // Cloudflare serves from "/", while GitHub Pages needs the repository subpath.
 const runtimeBase = isCloudflarePages ? '/' : isGitHubPages && isProduction ? REPO_BASE : '/';
-const runtimeSite = 'https://danarnoux.com';
+const runtimeSite = 'https://saikayumu.github.io';
+const siteRootUrl = new URL(runtimeBase, runtimeSite).href;
+const siteUrl = (path) => new URL(path.replace(/^\/+/, ''), siteRootUrl).href;
 
 /*
  * Rewrites markdown `<img src="/image/...">` to include the active base path.
@@ -126,10 +128,10 @@ export default defineConfig({
 		mdx(),
 		sitemap({
 			filter: (page) => {
-				if (page === 'https://danarnoux.com/admin/' || page === 'https://danarnoux.com/important/') {
+				if (page === siteUrl('admin/') || page === siteUrl('important/')) {
 					return false;
 				}
-				return !/^https:\/\/danarnoux\.com\/blog\/page\/\d+\/$/.test(page);
+				return !page.startsWith(siteUrl('blog/page/'));
 			},
 		}),
 	],

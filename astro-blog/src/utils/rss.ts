@@ -21,6 +21,7 @@ export function getPostLang(post: CollectionEntry<'blog'>): string {
  */
 export async function generateRssFeed({ posts, title, description, feedUrl, site }: RssFeedOptions) {
 	const BASE_URL = import.meta.env.BASE_URL || '/';
+	const siteRoot = new URL(BASE_URL, site ?? 'http://localhost').href;
 	const items = await Promise.all(
 		posts.map(async (post) => {
 			const postLang = getPostLang(post);
@@ -43,7 +44,7 @@ export async function generateRssFeed({ posts, title, description, feedUrl, site
 	return rss({
 		title,
 		description,
-		site: site ?? BASE_URL,
+		site: siteRoot,
 		items,
 		customData: `<language>en-us</language>`,
 	});

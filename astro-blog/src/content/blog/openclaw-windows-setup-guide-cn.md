@@ -4,7 +4,7 @@ description: "详细介绍如何在 Windows 上安装和配置 OpenClaw，并接
 pubDate: 2026-03-10
 updatedDate: 2026-03-10
 lang: "cn"
-author: "Dan"
+author: "Saika"
 group: "openclaw-windows-setup-guide"
 tags: ["OpenClaw", "AI", "MiniMax", "Qwen", "Ollama", "OpenRouter", "OpenAI", "教程"]
 ---
@@ -234,7 +234,7 @@ openclaw onboard --install-daemon
 1. 访问 [Node.js 官网](https://nodejs.org/zh-cn/download)
 2. 下载 Windows Installer (.msi)
 3. 一路 Next 就行
-4. 如果出现了网络问题之类的，参考我的另一篇文章的教程内容 [node.js的详细安装步骤](https://danarnoux.com/blog/how-to-build-a-personal-blog-cn/#%E5%AE%89%E8%A3%85)。
+4. 如果出现了网络问题之类的，参考我的另一篇文章的教程内容 [node.js的详细安装步骤](https://saikayumu.github.io/DansBlog/blog/how-to-build-a-personal-blog-cn/#%E5%AE%89%E8%A3%85)。
 
 **方法二：nvm（推荐，方便管理多版本）**
 
@@ -268,7 +268,7 @@ npm config set registry https://registry.npmmirror.com
 有些技能依赖 Git，建议安装一个：
 
 - 访问 [Git 官网](https://git-scm.com/download/win)
-- 如果有配置问题，可以参考我这篇文章的内容 [Git配置](https://danarnoux.com/blog/how-to-get-started-with-programming-cn/#42-git-%E5%AE%89%E8%A3%85%E4%B8%8E%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AEwindows-%E4%B8%BB%E7%BA%BF--mac-%E6%94%AF%E7%BA%BF)
+- 如果有配置问题，可以参考我这篇文章的内容 [Git配置](https://saikayumu.github.io/DansBlog/blog/how-to-get-started-with-programming-cn/#42-git-%E5%AE%89%E8%A3%85%E4%B8%8E%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AEwindows-%E4%B8%BB%E7%BA%BF--mac-%E6%94%AF%E7%BA%BF)
 - 下载安装，一路 Next
 
 ### 4.2 修改执行策略

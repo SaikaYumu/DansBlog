@@ -4,7 +4,7 @@ description: "A step-by-step tutorial on registering a domain with Cloudflare, c
 pubDate: 2026-02-17
 updatedDate: 2026-02-17
 lang: "en"
-author: "Dan"
+author: "Saika"
 group: "how-to-register-a-cloudflare-domain"
 tags: ["Cloudflare", "Domain", "Guide"]
 ---
@@ -84,7 +84,7 @@ Go to [https://www.cloudflare.com/products/registrar/](https://www.cloudflare.co
 
 ![Search domain](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step1.png)
 
-Search for your desired domain. Let's use danarnoux as example—you'll see many TLD options.
+Search for your desired domain. Let's use saika as an example - you'll see many TLD options.
 
 ![Domain results](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step2.png)
 

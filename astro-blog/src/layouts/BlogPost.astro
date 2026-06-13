@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import MobileDrawer from '../components/MobileDrawer.astro';
 import TocSidebar from '../components/TocSidebar.astro';
 import TocDrawer from '../components/TocDrawer.astro';
+import { SITE_TITLE } from '../consts';
 import { getPostAnalyticsKey } from '../utils/postAnalytics';
 import { getTagSlug } from '../utils/tags';
 
@@ -65,7 +66,7 @@ const charsLabel = chars.toLocaleString('en-US');
 
 <html lang="en">
 	<head>
-		<BaseHead title={`${title} | Dan's Blog`} description={description} />
+		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
 	</head>
 	<body>
 		<!-- Optional decorative background layer (e.g. the About page meteor shower). -->

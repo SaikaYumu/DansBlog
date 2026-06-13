@@ -55,7 +55,7 @@ The system is the stage, the program is the actor, and the language is how you w
 
 You can think of a path as an address and house number. When a program looks for a file, it's really asking, "Where exactly is it?"
 
-For example, `C:\Users\Dan\Desktop\learning\hello.txt` is a full address. When you use `cd` in a terminal, you're walking to the right floor first, then picking up the file.
+For example, `C:\Users\Saika\Desktop\learning\hello.txt` is a full address. When you use `cd` in a terminal, you're walking to the right floor first, then picking up the file.
 
 Here's a very common pitfall: Chinese folder names are not always impossible, but with some toolchains, encoding settings, old libraries, or command-line combinations, non-ASCII paths can occasionally cause weird issues. To reduce random trouble, using English folder names is usually safer: short names like `test`, `folder`, `project`, `data`, `output` work great.
 
@@ -65,7 +65,7 @@ In Windows, `C:\` is a root. You can treat it like a top-level entry point, then
 
 **What is a relative path**
 
-A relative path is written relative to your current directory. An absolute path like `C:\Users\Dan\Desktop\learning\hello.txt` goes straight to the target. A relative path like `.\hello.txt` or `data\input.txt` starts from where you're standing now.
+A relative path is written relative to your current directory. An absolute path like `C:\Users\Saika\Desktop\learning\hello.txt` goes straight to the target. A relative path like `.\hello.txt` or `data\input.txt` starts from where you're standing now.
 
 The most common reason relative paths fail is not that the file doesn't exist, but that you're in the wrong directory. You think you're in `learning`, but your terminal is still one level above.
 
@@ -151,12 +151,12 @@ Let's define scope first: this part only takes you up to loops, enough to run yo
 Think of variables as "naming data." Clear names make code easier to read.
 
 ```python
-name = "Dan"
+name = "Saika"
 age = 18
 print(name, age)
 ```
 
-After running, you should see one line like `Dan 18`.
+After running, you should see one line like `Saika 18`.
 
 `print()` outputs, `input()` takes input. `input()` returns a string, so convert with `int()` before numeric operations.
 

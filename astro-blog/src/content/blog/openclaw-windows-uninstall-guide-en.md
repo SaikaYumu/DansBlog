@@ -4,7 +4,7 @@ description: "A simple guide on how to completely uninstall OpenClaw on Windows,
 pubDate: 2026-03-16
 updatedDate: 2026-03-16
 lang: "en"
-author: "Dan"
+author: "Saika"
 group: "openclaw-windows-setup-guide"
 tags: ["OpenClaw", "Uninstall", "Tutorial"]
 ---
