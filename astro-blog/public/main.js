@@ -5,10 +5,9 @@
 function initCursor() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (window.__dansCursorBound) return;
 
-    const cursor = document.querySelector('.app-cursor');
-    if (!cursor) return;
-
+    window.__dansCursorBound = true;
     document.documentElement.classList.add('has-custom-cursor');
 
     let currentX = window.innerWidth / 2;
@@ -23,6 +22,9 @@ function initCursor() {
         currentX = e.clientX;
         currentY = e.clientY;
         hasPointerPosition = true;
+
+        const cursor = document.querySelector('.app-cursor');
+        if (!cursor) return;
 
         cursor.style.left = `${currentX}px`;
         cursor.style.top = `${currentY}px`;
@@ -40,19 +42,27 @@ function initCursor() {
 
     document.addEventListener('pointerdown', (e) => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
+        const cursor = document.querySelector('.app-cursor');
+        if (!cursor) return;
         cursor.classList.add('is-pressed');
     });
 
     document.addEventListener('pointerup', (e) => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
+        const cursor = document.querySelector('.app-cursor');
+        if (!cursor) return;
         cursor.classList.remove('is-pressed');
     });
 
     document.addEventListener('pointerleave', () => {
+        const cursor = document.querySelector('.app-cursor');
+        if (!cursor) return;
         cursor.classList.remove('is-visible');
     });
 
     window.addEventListener('blur', () => {
+        const cursor = document.querySelector('.app-cursor');
+        if (!cursor) return;
         cursor.classList.remove('is-visible');
     });
 }
@@ -64,6 +74,8 @@ function initMeteors() {
     const canvas = document.getElementById('meteor-canvas');
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
+    if (canvas.dataset.bound === 'true') return;
+    canvas.dataset.bound = 'true';
 
     let width = 0;
     let height = 0;
@@ -104,6 +116,11 @@ function initMeteors() {
     const animate = (now) => {
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
+
+        if (document.documentElement.dataset.navDir) {
+            requestAnimationFrame(animate);
+            return;
+        }
 
         spawnTimer += dt * 1000;
         if (spawnTimer >= nextSpawn && meteors.length < maxMeteors) {
@@ -165,6 +182,8 @@ function initMeteors() {
 function initTerminalQuote() {
     const quoteText = document.getElementById('quote-text');
     if (!quoteText) return;
+    if (quoteText.dataset.bound === 'true') return;
+    quoteText.dataset.bound = 'true';
 
     const quotes = [
         "Never can we suspend the time.",
@@ -213,6 +232,8 @@ function initTerminalQuote() {
 // ===== Card Spotlight Effect =====
 function initCardSpotlight() {
     if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (window.__dansCardSpotlightBound) return;
+    window.__dansCardSpotlightBound = true;
 
     document.addEventListener('pointermove', (e) => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
@@ -251,12 +272,298 @@ function initScrollReveal() {
     );
 
     document.querySelectorAll('.post-card').forEach((el, index) => {
+        if (el.dataset.revealBound === 'true') return;
+        el.dataset.revealBound = 'true';
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
         el.style.transitionDelay = `${index * 0.1}s`;
         observer.observe(el);
     });
+}
+
+// ===== Route View Transitions =====
+function initRouteViewTransitions() {
+    if (window.__dansRouteViewTransitionsBound) return;
+    window.__dansRouteViewTransitionsBound = true;
+
+    const NAV_ORDER = {
+        '': 0,
+        blog: 1,
+        tags: 2,
+        links: 3,
+        about: 4
+    };
+    const CLEAR_DELAY = 760;
+    let clearTimer = 0;
+
+    const root = () => document.documentElement;
+    const clearNavDirection = (delay = 0) => {
+        window.clearTimeout(clearTimer);
+        clearTimer = window.setTimeout(() => {
+            delete root().dataset.navDir;
+        }, delay);
+    };
+
+    const segmentFor = (urlLike) => {
+        const url = urlLike instanceof URL ? urlLike : new URL(urlLike, window.location.href);
+        const parts = url.pathname
+            .split('/')
+            .filter(Boolean)
+            .filter(part => part !== 'DansBlog');
+        return parts[0] || '';
+    };
+
+    document.addEventListener('astro:before-preparation', (event) => {
+        window.clearTimeout(clearTimer);
+        delete root().dataset.navDir;
+
+        try {
+            const from = event.from;
+            const to = event.to;
+            if (!from || !to) return;
+            if (from.origin !== to.origin) return;
+            if (from.pathname === to.pathname && from.search === to.search) return;
+
+            const fromIdx = NAV_ORDER[segmentFor(from)];
+            const toIdx = NAV_ORDER[segmentFor(to)];
+            if (fromIdx === undefined || toIdx === undefined || fromIdx === toIdx) return;
+
+            root().dataset.navDir = toIdx > fromIdx ? 'forward' : 'back';
+            event.signal?.addEventListener('abort', () => clearNavDirection(), { once: true });
+        } catch {
+            clearNavDirection();
+        }
+    });
+
+    document.addEventListener('astro:before-swap', (event) => {
+        const direction = root().dataset.navDir;
+        if (direction && event.newDocument?.documentElement) {
+            event.newDocument.documentElement.dataset.navDir = direction;
+        }
+        clearNavDirection(CLEAR_DELAY);
+    });
+
+    document.addEventListener('astro:page-load', () => {
+        clearNavDirection(CLEAR_DELAY);
+    });
+}
+
+// ===== Primary Nav Active State =====
+function syncPrimaryNav() {
+    const group = document.querySelector('.nav-links');
+    if (!group) return;
+
+    const items = Array.from(group.querySelectorAll('.nav-item'));
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+
+    const isActiveHref = (href) => {
+        const path = new URL(href, window.location.origin).pathname.replace(/\/$/, '') || '/';
+        if (path === '/') return currentPath === '/';
+        return currentPath === path || currentPath.startsWith(`${path}/`);
+    };
+
+    items.forEach((item) => {
+        item.classList.toggle('nav-item-active', isActiveHref(item.href));
+    });
+}
+
+// ===== Sliding Tab Indicators =====
+function initSlidingTabs() {
+    const tabGroups = document.querySelectorAll('[data-sliding-tabs]');
+    if (!tabGroups.length) return;
+
+    tabGroups.forEach((group) => {
+        const indicator = group.querySelector('[data-tab-indicator]');
+        if (!indicator) return;
+
+        const itemSelector = group.dataset.itemSelector || 'a, button';
+        const activeClass = group.dataset.activeClass || 'is-active';
+        const items = Array.from(group.querySelectorAll(itemSelector));
+        if (!items.length) return;
+
+        const moveTo = (item) => {
+            if (!item) return;
+            const groupRect = group.getBoundingClientRect();
+            const itemRect = item.getBoundingClientRect();
+            const x = itemRect.left - groupRect.left + group.scrollLeft;
+
+            group.style.setProperty('--tab-x', `${x}px`);
+            group.style.setProperty('--tab-w', `${itemRect.width}px`);
+            group.classList.add('is-ready');
+        };
+
+        const activeItem = () => group.querySelector(`.${activeClass}`) || items[0];
+        const settle = () => requestAnimationFrame(() => moveTo(activeItem()));
+
+        if (group.dataset.slidingTabsBound !== 'true') {
+            group.dataset.slidingTabsBound = 'true';
+
+            items.forEach((item) => {
+                item.addEventListener('pointerenter', () => moveTo(item));
+                item.addEventListener('focus', () => moveTo(item));
+                item.addEventListener('click', (event) => {
+                    const isPrimaryNav = group.classList.contains('nav-links');
+                    const isLink = item instanceof HTMLAnchorElement;
+                    const url = isLink ? new URL(item.href, window.location.href) : null;
+                    const shouldDelayNavigate = isPrimaryNav
+                        && isLink
+                        && url.origin === window.location.origin
+                        && url.pathname !== window.location.pathname
+                        && !event.metaKey
+                        && !event.ctrlKey
+                        && !event.shiftKey
+                        && !event.altKey
+                        && event.button === 0;
+
+                    if (!shouldDelayNavigate) {
+                        moveTo(item);
+                        return;
+                    }
+
+                    event.preventDefault();
+                    items.forEach((candidate) => candidate.classList.toggle(activeClass, candidate === item));
+                    group.classList.add('is-committing');
+                    moveTo(item);
+
+                    window.clearTimeout(group.__navCommitTimer);
+                    window.clearTimeout(group.__navCommitCleanupTimer);
+                    group.__navCommitCleanupTimer = window.setTimeout(() => {
+                        group.classList.remove('is-committing');
+                    }, 680);
+
+                    group.__navCommitTimer = window.setTimeout(() => {
+                        if (typeof window.__dansNavigate === 'function') {
+                            window.__dansNavigate(url.href, { sourceElement: item });
+                        } else {
+                            window.location.href = url.href;
+                        }
+                    }, 230);
+                });
+            });
+
+            group.addEventListener('pointerleave', settle);
+            group.addEventListener('focusout', () => window.setTimeout(settle, 0));
+            window.addEventListener('resize', settle);
+        }
+
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(settle);
+        } else {
+            settle();
+        }
+    });
+}
+
+// ===== Blog View Tabs =====
+function initBlogTabs() {
+    const tabs = document.querySelector('[data-blog-tabs]');
+    const list = document.querySelector('[data-posts-list]');
+    if (!tabs || !list) return;
+
+    const buttons = Array.from(tabs.querySelectorAll('[data-blog-tab]'));
+    const cards = Array.from(list.querySelectorAll('[data-post-card]'));
+    if (!buttons.length || !cards.length) return;
+
+    const applyMode = (mode) => {
+        cards.forEach((card) => {
+            const shouldHide = mode === 'important' && card.dataset.important !== 'true';
+            card.hidden = shouldHide;
+        });
+
+        list.dataset.mode = mode;
+    };
+
+    const activate = (button) => {
+        const mode = button.dataset.blogTab || 'latest';
+
+        buttons.forEach((item) => {
+            const isActive = item === button;
+            item.classList.toggle('blog-tab-active', isActive);
+            item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            applyMode(mode);
+            initSlidingTabs();
+            return;
+        }
+
+        list.classList.add('is-switching');
+        window.setTimeout(() => {
+            applyMode(mode);
+            requestAnimationFrame(() => {
+                list.classList.remove('is-switching');
+                initSlidingTabs();
+            });
+        }, 140);
+    };
+
+    if (tabs.dataset.blogTabsBound === 'true') {
+        applyMode(tabs.querySelector('.blog-tab-active')?.dataset.blogTab || 'latest');
+        return;
+    }
+
+    tabs.dataset.blogTabsBound = 'true';
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => activate(button));
+    });
+    applyMode(tabs.querySelector('.blog-tab-active')?.dataset.blogTab || 'latest');
+}
+
+// ===== Article Table of Contents =====
+function initArticleToc() {
+    const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+    if (!links.length) return;
+    const tocRoot = document.querySelector('.article-toc');
+    if (tocRoot?.dataset.bound === 'true') return;
+    if (tocRoot) tocRoot.dataset.bound = 'true';
+
+    const getLinkTargetId = (link) => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#')) return href.slice(1);
+        return decodeURIComponent(link.hash.slice(1));
+    };
+
+    const headings = links
+        .map((link) => document.getElementById(getLinkTargetId(link)))
+        .filter(Boolean);
+    if (!headings.length) return;
+
+    const setActive = (id) => {
+        links.forEach((link) => {
+            link.classList.toggle('is-active', getLinkTargetId(link) === id);
+        });
+    };
+
+    setActive(headings[0].id);
+
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const anchorLine = Math.min(window.innerHeight * 0.28, 220);
+        let active = headings[0];
+
+        for (const heading of headings) {
+            if (heading.getBoundingClientRect().top <= anchorLine) {
+                active = heading;
+            } else {
+                break;
+            }
+        }
+
+        setActive(active.id);
+    };
+
+    const requestUpdate = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
 }
 
 // ===== Theme Toggle =====
@@ -313,6 +620,11 @@ function initBackToTop() {
     const button = document.querySelector('.back-to-top');
     const progress = document.querySelector('.back-to-top-progress');
     if (!button || !progress) return;
+    if (button.dataset.bound === 'true') {
+        button.classList.toggle('is-visible', window.scrollY > 420);
+        return;
+    }
+    button.dataset.bound = 'true';
 
     const radius = 18;
     const circumference = 2 * Math.PI * radius;
@@ -340,6 +652,8 @@ function initDotsBand() {
     const canvas = document.getElementById('dots-canvas');
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
+    if (canvas.dataset.bound === 'true') return;
+    canvas.dataset.bound = 'true';
 
     const wrap = canvas.parentElement;
     let width = 0;
@@ -408,8 +722,10 @@ function initDotsBand() {
     };
 
     const animate = () => {
-        t += 0.016;
-        draw();
+        if (!document.documentElement.dataset.navDir) {
+            t += 0.016;
+            draw();
+        }
         requestAnimationFrame(animate);
     };
 
@@ -427,13 +743,32 @@ function initDotsBand() {
 }
 
 // ===== Initialize Everything =====
-document.addEventListener('DOMContentLoaded', () => {
+function initPageInteractions() {
     initThemeToggle();
-    initCursor();
-    initMeteors();
+    syncPrimaryNav();
+    initSlidingTabs();
+    initBlogTabs();
+    initArticleToc();
     initTerminalQuote();
-    initCardSpotlight();
     initScrollReveal();
     initDotsBand();
     initBackToTop();
-});
+}
+
+function initAllInteractions() {
+    initRouteViewTransitions();
+    initCursor();
+    initMeteors();
+    initCardSpotlight();
+    initPageInteractions();
+}
+
+if (!window.__dansBootBound) {
+    window.__dansBootBound = true;
+    initRouteViewTransitions();
+    document.addEventListener('DOMContentLoaded', initAllInteractions);
+    document.addEventListener('astro:page-load', initPageInteractions);
+} else {
+    initRouteViewTransitions();
+    initPageInteractions();
+}

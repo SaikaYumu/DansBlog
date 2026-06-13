@@ -1,143 +1,92 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import MeteorShower from '../../components/MeteorShower.astro';
+import MobileDrawer from '../../components/MobileDrawer.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import { SITE_TITLE } from '../../consts';
+import { getTagSlug, normalizeTagLabel } from '../../utils/tags';
 
-const allPosts = await getCollection('blog');
+const BASE = import.meta.env.BASE_URL;
+const posts = await getCollection('blog');
 
-// 统计所有标签及其文章数量
-const tagCounts = allPosts.reduce((acc, post) => {
-    post.data.tags.forEach(tag => {
-        acc[tag] = (acc[tag] || 0) + 1;
-    });
-    return acc;
-}, {} as Record<string, number>);
+const tagCount = new Map<string, { label: string; count: number }>();
+for (const post of posts) {
+	const tags = post.data.tags ?? [];
+	for (const tag of tags) {
+		const label = normalizeTagLabel(tag);
+		if (!label) continue;
+		const slug = getTagSlug(label);
+		const existing = tagCount.get(slug);
+		tagCount.set(slug, {
+			label: existing?.label ?? label,
+			count: (existing?.count ?? 0) + 1,
+		});
+	}
+}
 
-// 按文章数量排序
-const sortedTags = Object.entries(tagCounts)
-    .sort((a, b) => b[1] - a[1])
-    .map(([tag, count]) => ({ tag, count }));
+const sortedTags = [...tagCount.entries()].sort((a, b) => {
+	if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+	return a[1].label.localeCompare(b[1].label, 'en', { sensitivity: 'base' });
+});
 
-const pageTitle = "Tags";
-const pageDescription = "Browse posts by topic.";
+// Tag-cloud sizing: chip scale tracks how often each tag is used.
+const counts = sortedTags.map(([, meta]) => meta.count);
+const maxCount = counts.length ? Math.max(...counts) : 1;
+const minCount = counts.length ? Math.min(...counts) : 1;
+const scaleFor = (count: number) => {
+	if (maxCount === minCount) return 1;
+	const t = (count - minCount) / (maxCount - minCount);
+	return Number((0.86 + t * 0.62).toFixed(3));
+};
+const totalTagged = counts.reduce((sum, c) => sum + c, 0);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
-    <main class="page-shell main-content">
-        <!-- Page Header -->
-        <header class="page-header">
-            <h1 class="page-title">Tags</h1>
-            <p class="page-description">Browse posts by topic.</p>
-        </header>
-
-        <!-- Tags Cloud -->
-        <section class="tags-section">
-            <div class="tags-cloud">
-                {sortedTags.map(({ tag, count }) => (
-                    <a href={`/tags/${tag}`} class="tag-bubble">
-                        <span class="tag-name">{tag}</span>
-                        <span class="tag-count">({count})</span>
-                    </a>
-                ))}
-            </div>
-        </section>
-    </main>
-</BaseLayout>
-
-<style>
-.page-header {
-    margin-bottom: 3rem;
-    padding-top: 2rem;
-}
-
-.page-title {
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.75rem;
-}
-
-.page-description {
-    font-size: 1.125rem;
-    color: var(--color-text-secondary);
-}
-
-.tags-section {
-    margin-bottom: 4rem;
-}
-
-.tags-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 2rem 0;
-}
-
-.tag-bubble {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 2rem;
-    border: 2px solid rgba(63, 63, 70, 0.6);
-    background: rgba(24, 24, 27, 0.6);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-text);
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    position: relative;
-}
-
-html.light .tag-bubble {
-    border-color: rgba(228, 228, 231, 0.75);
-    background: rgba(255, 255, 255, 0.7);
-}
-
-.tag-bubble::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-        circle at center,
-        rgba(226, 190, 110, 0.1),
-        transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.tag-bubble:hover {
-    transform: translateY(-2px) scale(1.05);
-    border-color: var(--color-gold-mid);
-    box-shadow: 0 8px 24px rgba(226, 190, 110, 0.2);
-}
-
-.tag-bubble:hover::before {
-    opacity: 1;
-}
-
-.tag-name {
-    font-weight: 600;
-}
-
-.tag-count {
-    font-size: 0.875em;
-    color: var(--color-text-tertiary);
-}
-
-@media (max-width: 768px) {
-    .page-title {
-        font-size: 2rem;
-    }
-
-    .tags-cloud {
-        gap: 0.75rem;
-    }
-
-    .tag-bubble {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
-    }
-}
-</style>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Browse All Tags | ${SITE_TITLE} - Find Articles by Topic`} description="Browse all topics covered in this blog. Find articles by tags including programming, Cloudflare, SEO, and technical guides." />
+	</head>
+	<body>
+		<MeteorShower density={0.5} heightVh={42} />
+		<Header />
+		<MobileDrawer />
+		<main class="mx-auto max-w-3xl px-4 py-12" transition:name="page-main" transition:animate="fade">
+			<PageHeading
+				eyebrow="Explore"
+				title="Browse"
+				accent="Tags"
+				subtitle={`${sortedTags.length} topics across ${totalTagged} tagged entries — sized by how often each appears.`}
+			/>
+			<div class="mt-9 flex flex-wrap items-center gap-2.5 text-[15px]">
+				{
+					sortedTags.map(([slug, meta], idx) => {
+						const scale = scaleFor(meta.count);
+						const hot = meta.count >= maxCount * 0.7;
+						return (
+							<a
+								href={`${BASE}tags/${encodeURIComponent(slug)}/`}
+								data-reveal
+								style={`--reveal-delay: ${Math.min(idx * 22, 380)}ms; font-size: ${scale}rem`}
+								class:list={[
+									'apple-float-chip inline-flex items-center rounded-2xl border px-[0.9em] py-[0.45em] font-medium no-underline',
+									hot
+										? 'border-[rgba(180,126,36,0.42)] bg-[rgba(180,126,36,0.09)] text-zinc-800 dark:border-[rgba(226,190,110,0.4)] dark:bg-[rgba(226,190,110,0.11)] dark:text-zinc-50'
+										: 'border-zinc-300/80 bg-zinc-50/96 text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/96 dark:text-zinc-200',
+								]}
+							>
+								<span class="apple-float-label">
+									<span>{meta.label}</span>
+									<span class="ml-1.5 text-[0.72em] font-semibold text-zinc-400 dark:text-zinc-500">{meta.count}</span>
+								</span>
+							</a>
+						);
+					})
+				}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
