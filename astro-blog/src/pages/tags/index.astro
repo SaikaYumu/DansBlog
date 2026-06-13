@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+
+// 统计所有标签及其文章数量
+const tagCounts = allPosts.reduce((acc, post) => {
+    post.data.tags.forEach(tag => {
+        acc[tag] = (acc[tag] || 0) + 1;
+    });
+    return acc;
+}, {} as Record<string, number>);
+
+// 按文章数量排序
+const sortedTags = Object.entries(tagCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([tag, count]) => ({ tag, count }));
+
+const pageTitle = "Tags";
+const pageDescription = "Browse posts by topic.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+    <main class="page-shell main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Tags</h1>
+            <p class="page-description">Browse posts by topic.</p>
+        </header>
+
+        <!-- Tags Cloud -->
+        <section class="tags-section">
+            <div class="tags-cloud">
+                {sortedTags.map(({ tag, count }) => (
+                    <a href={`/tags/${tag}`} class="tag-bubble">
+                        <span class="tag-name">{tag}</span>
+                        <span class="tag-count">({count})</span>
+                    </a>
+                ))}
+            </div>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+.page-header {
+    margin-bottom: 3rem;
+    padding-top: 2rem;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+}
+
+.page-description {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+}
+
+.tags-section {
+    margin-bottom: 4rem;
+}
+
+.tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 2rem 0;
+}
+
+.tag-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    border: 2px solid rgba(63, 63, 70, 0.6);
+    background: rgba(24, 24, 27, 0.6);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+}
+
+html.light .tag-bubble {
+    border-color: rgba(228, 228, 231, 0.75);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.tag-bubble::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle at center,
+        rgba(226, 190, 110, 0.1),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tag-bubble:hover {
+    transform: translateY(-2px) scale(1.05);
+    border-color: var(--color-gold-mid);
+    box-shadow: 0 8px 24px rgba(226, 190, 110, 0.2);
+}
+
+.tag-bubble:hover::before {
+    opacity: 1;
+}
+
+.tag-name {
+    font-weight: 600;
+}
+
+.tag-count {
+    font-size: 0.875em;
+    color: var(--color-text-tertiary);
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .tags-cloud {
+        gap: 0.75rem;
+    }
+
+    .tag-bubble {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+}
+</style>

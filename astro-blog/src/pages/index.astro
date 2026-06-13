@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const pageTitle = "Dan's Blog - Research, Engineering & Technical Notes";
+const pageDescription = "A personal blog about research, engineering workflows, and reproducible long-form writing. 涵盖编程、技术笔记和工程实践。";
+
+// Get latest posts from content collection
+const allPosts = await getCollection('blog');
+const latestPosts = allPosts
+    .filter(post => !post.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .slice(0, 4);
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+    <!-- Main Content -->
+    <main class="page-shell main-content" id="home">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80" alt="Hero Image">
+                <div class="hero-overlay"></div>
+            </div>
+        </section>
+
+        <!-- Intro Section -->
+        <section class="intro-section stagger-2">
+            <div class="intro-left">
+                <div class="brand-wordmark-large stagger-3">
+                    <svg class="brand-mark-large" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <linearGradient id="brand-mark-gold-large" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#b47e24;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#e2be6e;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#966616;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 2 L12 12 L22 12" fill="none" stroke="url(#brand-mark-gold-large)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1 class="title-text">Dan's</h1>
+                    <h1 class="title-text-italic">Blog</h1>
+                </div>
+
+                <p class="intro-description">
+                    A personal blog about research, engineering workflows, and reproducible long-form writing. 涵盖编程、技术笔记和工程实践。
+                </p>
+
+                <div class="intro-tags">
+                    <span class="tag-pill">RESEARCH</span>
+                    <span class="tag-pill">ENGINEERING</span>
+                    <span class="tag-pill">NOTES</span>
+                </div>
+
+                <div class="intro-meta">
+                    <span class="meta-chip">UI: English</span>
+                    <span class="meta-chip">Content: Chinese (long-form)</span>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="icon-button" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                            <path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1 1.6.7 2 1.3.9.2 1.8.4 2.7.1.1-.7.4-1.3.7-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.2 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.9 0c2.2-1.4 3.2-1.1 3.2-1.1.6 1.7.2 2.9.1 3.2.7.8 1.1 1.9 1.1 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A12 12 0 0 0 12 .3"></path>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="icon-button" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://space.bilibili.com" target="_blank" class="icon-button" aria-label="Bilibili">
+                        <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                            <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="intro-right stagger-4">
+                <div class="terminal-quote">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <div class="terminal-btn terminal-btn-red"></div>
+                            <div class="terminal-btn terminal-btn-yellow"></div>
+                            <div class="terminal-btn terminal-btn-green"></div>
+                        </div>
+                        <div class="terminal-path">~/dan/status</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-prompt">
+                            <span class="terminal-user">dan@blog</span>
+                            <span class="terminal-sep">~$</span>
+                            <span class="terminal-cmd">quote</span>
+                        </div>
+                        <div class="terminal-output">
+                            <span class="terminal-text" id="quote-text"></span>
+                            <span class="terminal-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorative Dots Band -->
+        <section class="dots-band-section" aria-hidden="true">
+            <div class="dots-band">
+                <canvas id="dots-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Latest Posts -->
+        <section class="posts-section" id="posts">
+            <div class="section-header">
+                <h2>Latest Posts</h2>
+                <a href="/blog" class="view-all-link">
+                    View all
+                    <svg viewBox="0 0 24 24" class="icon-sm" fill="currentColor">
+                        <path d="M8.59 16.59 L13.17 12 L8.59 7.41 L10 6 L16 12 L10 18 Z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <ul class="posts-grid">
+                {latestPosts.map(post => (
+                    <li class="post-card">
+                        <div class="post-tags">
+                            {post.data.tags.map(tag => (
+                                <a href={`/tags/${tag}`} class="post-tag">{tag}</a>
+                            ))}
+                        </div>
+                        <a href={`/blog/${post.slug}`} class="post-link">
+                            <div class="post-meta">
+                                <time datetime={post.data.pubDate.toISOString()}>
+                                    {post.data.pubDate.toLocaleDateString('en-US', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric'
+                                    })}
+                                </time>
+                            </div>
+                            <h3 class="post-title">{post.data.title}</h3>
+                            <p class="post-excerpt">{post.data.description}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <h2>About</h2>
+                <p class="about-text">
+                    Welcome to my personal blog. This is a space where I share my thoughts on engineering,
+                    research, and technical topics. I believe in continuous learning and sharing knowledge
+                    with the community.
+                </p>
+                <p class="about-text">
+                    Feel free to explore my posts and reach out if you'd like to connect or collaborate
+                    on interesting projects.
+                </p>
+            </div>
+        </section>
+    </main>
+</BaseLayout>

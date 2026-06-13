@@ -1,0 +1,9 @@
+node_modules/
+astro-blog/node_modules/
+astro-blog/.astro/
+astro-blog/dist/
+.codex-analysis/
+screenshots/
+*.log
+.DS_Store
+Thumbs.db

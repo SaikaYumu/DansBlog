@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Blog - Research, Engineering & Technical Notes</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Parthenon Columns Left -->
+    <div class="parthenon-grp parthenon-grp-left" aria-hidden="true">
+        <div class="pc-column pc-near">
+            <svg viewBox="0 0 100 640" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Capital: gold fillet, abacus, double volutes -->
+                <path d="M20 4 H80" class="pc-line-gold" vector-effect="non-scaling-stroke" />
+                <rect x="16" y="8" width="68" height="7" class="pc-line" vector-effect="non-scaling-stroke" />
+                <!-- Ionic volutes -->
+                <path d="M36 15 C16 15 6 24 6 36 C6 48 14 55 24 54 C32 53 36 46 32 40 C29 35 22 35 20 40 C19 44 22 47 25 46" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M64 15 C84 15 94 24 94 36 C94 48 86 55 76 54 C68 53 64 46 68 40 C71 35 78 35 80 40 C81 44 78 47 75 46" class="pc-line" vector-effect="non-scaling-stroke" />
+                <circle cx="24.5" cy="42.5" r="1.4" class="pc-eye" />
+                <circle cx="75.5" cy="42.5" r="1.4" class="pc-eye" />
+                <path d="M38 21 q3.5 7 7 0 M46.5 21 q3.5 7 7 0 M55 21 q3.5 7 7 0" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <!-- Fluted shaft -->
+                <path d="M33 62 L29 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+                <path d="M67 62 L71 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+                <path d="M39.8 62 L37.4 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M46.6 62 L45.8 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M53.4 62 L54.2 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M60.2 62 L62.6 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <!-- Base -->
+                <path d="M29 562 C29 574 25 580 19 582" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M71 562 C71 574 75 580 81 582" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M16 582 H84" class="pc-line" vector-effect="non-scaling-stroke" />
+                <ellipse cx="50" cy="626" rx="52" ry="4.5" class="pc-ground-shadow" />
+                <path d="M-8 621 H108" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Parthenon Columns Right -->
+    <div class="parthenon-grp parthenon-grp-right" aria-hidden="true">
+        <div class="pc-column pc-near">
+            <svg viewBox="0 0 100 640" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 4 H80" class="pc-line-gold" vector-effect="non-scaling-stroke" />
+                <rect x="16" y="8" width="68" height="7" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M36 15 C16 15 6 24 6 36 C6 48 14 55 24 54 C32 53 36 46 32 40 C29 35 22 35 20 40 C19 44 22 47 25 46" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M64 15 C84 15 94 24 94 36 C94 48 86 55 76 54 C68 53 64 46 68 40 C71 35 78 35 80 40 C81 44 78 47 75 46" class="pc-line" vector-effect="non-scaling-stroke" />
+                <circle cx="24.5" cy="42.5" r="1.4" class="pc-eye" />
+                <circle cx="75.5" cy="42.5" r="1.4" class="pc-eye" />
+                <path d="M33 62 L29 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+                <path d="M67 62 L71 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+                <path d="M39.8 62 L37.4 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M46.6 62 L45.8 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M53.4 62 L54.2 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M60.2 62 L62.6 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
+                <path d="M29 562 C29 574 25 580 19 582" class="pc-line" vector-effect="non-scaling-stroke" />
+                <path d="M71 562 C71 574 75 580 81 582" class="pc-line" vector-effect="non-scaling-stroke" />
+                <ellipse cx="50" cy="626" rx="52" ry="4.5" class="pc-ground-shadow" />
+                <path d="M-8 621 H108" class="pc-line-bold" vector-effect="non-scaling-stroke" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Meteor Layer -->
+    <div class="meteor-layer" aria-hidden="true">
+        <canvas id="meteor-canvas"></canvas>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="page-shell">
+            <div class="nav-left">
+                <a href="/" class="brand-link">
+                    <span class="brand-wordmark">
+                        <svg class="brand-mark" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="brand-mark-gold" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#b47e24"></stop>
+                                    <stop offset="0.55" stop-color="#e2be6e"></stop>
+                                    <stop offset="1" stop-color="#966616"></stop>
+                                </linearGradient>
+                            </defs>
+                            <path class="brand-mark-path" d="M 40 12 C 33 32, 31 56, 33 74 C 34 80, 39 81.5, 41.5 76 C 46 57, 46 32, 44 16 C 43.5 11, 48 9, 54 11.5 C 76 19, 90 42, 81 63 C 74 77, 58 83, 47 79 C 52 82, 62 84, 74 80 C 88 75, 100 74, 110 70" stroke="url(#brand-mark-gold)"></path>
+                        </svg>
+                        <span class="brand-text">Your</span>
+                        <span class="brand-text-italic">Blog</span>
+                    </span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="#home" class="nav-item nav-item-active">Home</a>
+                    <a href="#posts" class="nav-item">Blog</a>
+                    <a href="#about" class="nav-item">About</a>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button id="rss-button" class="icon-button" aria-label="RSS Feed">
+                    <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                        <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path>
+                    </svg>
+                </button>
+
+                <button class="avatar-button" aria-label="User Profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar">
+                </button>
+
+                <a href="https://github.com" target="_blank" class="icon-button" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                        <path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1 1.6.7 2 1.3.9.2 1.8.4 2.7.1.1-.7.4-1.3.7-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.2 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.9 0c2.2-1.4 3.2-1.1 3.2-1.1.6 1.7.2 2.9.1 3.2.7.8 1.1 1.9 1.1 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A12 12 0 0 0 12 .3"></path>
+                    </svg>
+                </a>
+
+                <button id="theme-toggle" class="icon-button" aria-label="Toggle theme">
+                    <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                        <path d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-5a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM7 12a1 1 0 0 1-1 1H5a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.7-5.3a1 1 0 0 1 0 1.4L16 8.8a1 1 0 1 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm-7.3 7.3a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"></path>
+                    </svg>
+                </button>
+
+                <button class="icon-button login-button">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-shell main-content" id="home">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=600&fit=crop" alt="Hero wallpaper">
+                <div class="hero-overlay"></div>
+            </div>
+        </section>
+
+        <!-- Title & Terminal -->
+        <section class="intro-section">
+            <div class="intro-left">
+                <h1 class="brand-wordmark-large">
+                    <svg class="brand-mark-large" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="brand-mark-gold-large" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#b47e24"></stop>
+                                <stop offset="0.55" stop-color="#e2be6e"></stop>
+                                <stop offset="1" stop-color="#966616"></stop>
+                            </linearGradient>
+                        </defs>
+                        <path class="brand-mark-path" d="M 40 12 C 33 32, 31 56, 33 74 C 34 80, 39 81.5, 41.5 76 C 46 57, 46 32, 44 16 C 43.5 11, 48 9, 54 11.5 C 76 19, 90 42, 81 63 C 74 77, 58 83, 47 79 C 52 82, 62 84, 74 80 C 88 75, 100 74, 110 70" stroke="url(#brand-mark-gold-large)"></path>
+                    </svg>
+                    <span class="title-text">Your</span>
+                    <span class="title-text-italic">Blog</span>
+                </h1>
+                <p class="intro-description">Notes on engineering, systems, and long-form writing.</p>
+                <div class="intro-tags">
+                    <span class="tag-pill">Research</span>
+                    <span class="tag-pill">Engineering</span>
+                    <span class="tag-pill">Notes</span>
+                </div>
+                <div class="intro-meta">
+                    <span class="meta-chip">UI: English</span>
+                    <span class="meta-chip">Content: Chinese (long-form)</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="icon-button" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
+                            <path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1 1.6.7 2 1.3.9.2 1.8.4 2.7.1.1-.7.4-1.3.7-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.2 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.9 0c2.2-1.4 3.2-1.1 3.2-1.1.6 1.7.2 2.9.1 3.2.7.8 1.1 1.9 1.1 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A12 12 0 0 0 12 .3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="intro-right">
+                <aside class="terminal-quote">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="terminal-btn terminal-btn-red"></span>
+                            <span class="terminal-btn terminal-btn-yellow"></span>
+                            <span class="terminal-btn terminal-btn-green"></span>
+                        </div>
+                        <p class="terminal-path">~/your/status</p>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="terminal-prompt">
+                            <span class="terminal-user">user@blog</span>
+                            <span class="terminal-sep">:~$</span>
+                            <span class="terminal-cmd">quote</span>
+                        </p>
+                        <div class="terminal-output">
+                            <p class="terminal-text">
+                                <span id="quote-text">Never can we suspend the time.</span>
+                                <span class="terminal-cursor"></span>
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Decorative Dots Band -->
+        <section class="dots-band-section" aria-hidden="true">
+            <div class="dots-band" data-dots-band>
+                <canvas id="dots-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Latest Posts -->
+        <section class="posts-section" id="posts">
+            <div class="section-header">
+                <h2>Latest Posts</h2>
+                <a href="/blog/" class="view-all-link">
+                    <span>View all</span>
+                    <svg viewBox="0 0 20 20" class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4.75 10h10.5" stroke-linecap="round"></path>
+                        <path d="M10.75 5.5 15.25 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <ul class="posts-grid">
+                <!-- Post Card 1 -->
+                <li class="post-card">
+                    <div class="post-tags">
+                        <a href="/tags/ai/" class="post-tag">AI</a>
+                        <a href="/tags/research/" class="post-tag">Research</a>
+                    </div>
+                    <a href="/blog/post-1/" class="post-link">
+                        <p class="post-meta">
+                            <time datetime="2026-06-13">Jun 13, 2026</time>
+                            <span>·</span>
+                            <span class="post-views">1.2k views</span>
+                        </p>
+                        <h3 class="post-title">Getting Started with AI Research</h3>
+                        <p class="post-excerpt">A comprehensive guide to starting your journey in artificial intelligence research, covering fundamentals and advanced topics.</p>
+                    </a>
+                </li>
+
+                <!-- Post Card 2 -->
+                <li class="post-card">
+                    <div class="post-tags">
+                        <a href="/tags/engineering/" class="post-tag">Engineering</a>
+                        <a href="/tags/tutorial/" class="post-tag">Tutorial</a>
+                    </div>
+                    <a href="/blog/post-2/" class="post-link">
+                        <p class="post-meta">
+                            <time datetime="2026-06-10">Jun 10, 2026</time>
+                            <span>·</span>
+                            <span class="post-views">856 views</span>
+                        </p>
+                        <h3 class="post-title">Building Scalable Web Applications</h3>
+                        <p class="post-excerpt">Learn best practices for designing and implementing web applications that can handle millions of users.</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <h2>About</h2>
+                <p class="about-text">
+                    Welcome to my personal blog. This is a space where I share my thoughts on engineering,
+                    research, and technical topics. I believe in continuous learning and sharing knowledge
+                    with the community.
+                </p>
+                <p class="about-text">
+                    Feel free to explore my posts and reach out if you'd like to connect or collaborate
+                    on interesting projects.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="page-shell footer-content">
+            <p>&copy; 2026 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Cursor -->
+    <div class="app-cursor"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

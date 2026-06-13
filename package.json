@@ -1,0 +1,23 @@
+{
+  "name": "claude-code",
+  "version": "1.0.0",
+  "description": "基于 danarnoux.com 的1:1复刻版本",
+  "main": "compare-websites.js",
+  "scripts": {
+    "compare": "node compare-websites.js",
+    "extract": "echo '请在浏览器控制台运行 extract-styles.js'",
+    "dev:astro": "cd astro-blog && npm run dev"
+  },
+  "keywords": [
+    "astro",
+    "blog",
+    "replication"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "playwright": "^1.60.0"
+  }
+}

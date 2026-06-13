@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const sortedPosts = allPosts
+    .filter(post => !post.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const pageTitle = "Blog - All Posts";
+const pageDescription = "Research notes, engineering logs, and technical essays.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+    <main class="page-shell main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Blog</h1>
+            <p class="page-description">Research notes, engineering logs, and technical essays.</p>
+        </header>
+
+        <!-- Posts List -->
+        <section class="posts-list-section">
+            <ul class="posts-list">
+                {sortedPosts.map(post => (
+                    <li class="post-card card-spotlight">
+                        <div class="post-tags">
+                            {post.data.tags.map(tag => (
+                                <a href={`/tags/${tag}`} class="post-tag">{tag}</a>
+                            ))}
+                        </div>
+                        <a href={`/blog/${post.slug}`} class="post-link">
+                            <div class="post-meta">
+                                <time datetime={post.data.pubDate.toISOString()}>
+                                    {post.data.pubDate.toLocaleDateString('en-US', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric'
+                                    })}
+                                </time>
+                            </div>
+                            <h2 class="post-title">{post.data.title}</h2>
+                            <p class="post-excerpt">{post.data.description}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+.page-header {
+    margin-bottom: 3rem;
+    padding-top: 2rem;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+}
+
+.page-description {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    max-width: 36rem;
+}
+
+.posts-list-section {
+    margin-bottom: 4rem;
+}
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+</style>
