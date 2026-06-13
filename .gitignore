@@ -7,3 +7,6 @@ screenshots/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local migration notes.
+astro-blog/MIGRATION_SAIKA_POSTS.md

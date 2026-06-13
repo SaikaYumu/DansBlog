@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -9,6 +8,7 @@ import PageHeading from '../../components/PageHeading.astro';
 import Pagination from '../../components/Pagination.astro';
 import PostCard from '../../components/PostCard.astro';
 import { SITE_TITLE } from '../../consts';
+import { getPublishedBlogPosts } from '../../utils/posts';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -18,7 +18,7 @@ const isImportant = pathname.endsWith('/important') || pathname === `${BASE}blog
 const isArchive = pathname.endsWith('/archive') || pathname === `${BASE}blog/archive`;
 
 // Get all posts
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedBlogPosts();
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 // Filter important posts (where important === true), sorted by importantOrder

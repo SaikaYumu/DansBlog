@@ -1,6 +1,5 @@
 ---
 // This page redirects to /blog/important/ for Important view
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -9,11 +8,12 @@ import MobileDrawer from '../../components/MobileDrawer.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import PostCard from '../../components/PostCard.astro';
 import { SITE_TITLE } from '../../consts';
+import { getPublishedBlogPosts } from '../../utils/posts';
 
 const BASE = import.meta.env.BASE_URL;
 
 // Get all posts
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedBlogPosts();
 
 // Filter important posts (where important === true), sorted by importantOrder
 const importantPosts = allPosts

@@ -1,5 +1,14 @@
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { getPostLang } from './postAnalytics';
+
+export function isPublishedPost(post: CollectionEntry<'blog'>): boolean {
+	return post.data.draft !== true;
+}
+
+export async function getPublishedBlogPosts(): Promise<CollectionEntry<'blog'>[]> {
+	const posts = await getCollection('blog');
+	return posts.filter(isPublishedPost);
+}
 
 export function getRelatedPosts(
 	currentPost: CollectionEntry<'blog'>,

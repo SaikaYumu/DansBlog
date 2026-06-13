@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -7,10 +6,11 @@ import MeteorShower from '../../components/MeteorShower.astro';
 import MobileDrawer from '../../components/MobileDrawer.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { SITE_TITLE } from '../../consts';
+import { getPublishedBlogPosts } from '../../utils/posts';
 import { getTagSlug, normalizeTagLabel } from '../../utils/tags';
 
 const BASE = import.meta.env.BASE_URL;
-const posts = await getCollection('blog');
+const posts = await getPublishedBlogPosts();
 
 const tagCount = new Map<string, { label: string; count: number }>();
 for (const post of posts) {

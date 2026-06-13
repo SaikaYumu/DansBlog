@@ -1,5 +1,4 @@
 ﻿---
-import { getCollection } from 'astro:content';
 import BaseHead from '../../../components/BaseHead.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
@@ -9,6 +8,7 @@ import PageHeading from '../../../components/PageHeading.astro';
 import Pagination from '../../../components/Pagination.astro';
 import PostCard from '../../../components/PostCard.astro';
 import { SITE_TITLE } from '../../../consts';
+import { getPublishedBlogPosts } from '../../../utils/posts';
 
 const BASE_DESCRIPTION = 'Browse all articles on this blog. Find technical tutorials, engineering guides, research notes, and programming tips.';
 
@@ -17,7 +17,7 @@ const BASE = import.meta.env.BASE_URL;
 export async function getStaticPaths({ paginate }) {
 	// Keep page size colocated with route generation so pagination stays deterministic at build time.
 	const PAGE_SIZE = 6;
-	const posts = (await getCollection('blog')).sort(
+	const posts = (await getPublishedBlogPosts()).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 	);
 
