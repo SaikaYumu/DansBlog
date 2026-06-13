@@ -858,7 +858,11 @@ const charsLabel = chars.toLocaleString('en-US');
 				if (window.__activePostViewsSlug === slug) return;
 				window.__activePostViewsSlug = slug;
 
-				const apiBase = window.__API_BASE || 'https://api.danarnoux.com';
+				const apiBase = window.__API_BASE || '';
+				if (!apiBase) {
+					output.textContent = '0 views';
+					return;
+				}
 				const sessionKey = `blog_viewed:${slug}`;
 				const hasViewedInSession = (() => {
 					try {
@@ -905,12 +909,21 @@ const charsLabel = chars.toLocaleString('en-US');
 				const roots = Array.from(document.querySelectorAll('[data-related-post-views-root]'));
 				if (!roots.length) return;
 
-				const apiBase = window.__API_BASE || 'https://api.danarnoux.com';
+				const apiBase = window.__API_BASE || '';
 				const uniqueKeys = [...new Set(
 					roots
 						.map((root) => root.getAttribute('data-related-post-views-root') || '')
 						.filter(Boolean)
 				)];
+
+				if (!apiBase) {
+					roots.forEach((root) => {
+						root.querySelectorAll('[data-related-post-views]').forEach((node) => {
+							node.textContent = '0';
+						});
+					});
+					return;
+				}
 
 				await Promise.all(uniqueKeys.map(async (key) => {
 					let text = '0';

@@ -11,7 +11,16 @@ interface Props {
 
 const { title, description = "Notes on engineering, systems, and long-form writing.", hideColumns = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const pathname = Astro.url.pathname;
+const BASE = import.meta.env.BASE_URL;
+const BLOG_REPO_URL = 'https://github.com/SaikaYumu/SaikaBlog';
+const stripBase = (path: string) => {
+    if (BASE === '/') return path;
+    const normalizedBase = BASE.endsWith('/') ? BASE.slice(0, -1) : BASE;
+    const stripped = path.startsWith(normalizedBase) ? path.slice(normalizedBase.length) || '/' : path;
+    return stripped.startsWith('/') ? stripped : `/${stripped}`;
+};
+const withBase = (path: string) => `${BASE}${path.replace(/^\/+/, '')}`;
+const pathname = stripBase(Astro.url.pathname);
 const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
     return pathname.startsWith(href);
@@ -33,21 +42,23 @@ const isActive = (href: string) => {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <style>
-        @font-face {
-            font-family: "Alibaba PuHuiTi";
-            src: url('/fonts/AlibabaPuHuiTi-3-55-RegularL3.woff2') format('woff2');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Alibaba PuHuiTi";
-            src: url('/fonts/AlibabaPuHuiTi-3-75-SemiBold.woff2') format('woff2');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
-        }
+    <style is:inline>
+        {`
+            @font-face {
+                font-family: "Alibaba PuHuiTi";
+                src: url('${BASE}fonts/AlibabaPuHuiTi-3-55-RegularL3.woff2') format('woff2');
+                font-weight: 400;
+                font-style: normal;
+                font-display: swap;
+            }
+            @font-face {
+                font-family: "Alibaba PuHuiTi";
+                src: url('${BASE}fonts/AlibabaPuHuiTi-3-75-SemiBold.woff2') format('woff2');
+                font-weight: 600;
+                font-style: normal;
+                font-display: swap;
+            }
+        `}
     </style>
 
     <!-- UI/body fonts prioritize immediate paint to reduce perceived loading delay. -->
@@ -90,7 +101,7 @@ const isActive = (href: string) => {
     <header class="site-header" data-astro-transition-persist="site-header">
         <nav class="page-shell">
             <div class="nav-left">
-                <a href="/" class="brand-link">
+                <a href={BASE} class="brand-link">
                     <div class="brand-wordmark">
                         <svg class="brand-mark" viewBox="0 0 120 100" fill="none">
                             <defs>
@@ -108,11 +119,11 @@ const isActive = (href: string) => {
                 </a>
                 <div class="nav-links" data-sliding-tabs data-active-class="nav-item-active" data-item-selector=".nav-item">
                     <span class="nav-active-indicator" data-tab-indicator aria-hidden="true"></span>
-                    <a href="/" class:list={['nav-item', { 'nav-item-active': isActive('/') }]}>Home</a>
-                    <a href="/blog" class:list={['nav-item', { 'nav-item-active': isActive('/blog') }]}>Blog</a>
-                    <a href="/tags" class:list={['nav-item', { 'nav-item-active': isActive('/tags') }]}>Tags</a>
-                    <a href="/links" class:list={['nav-item', { 'nav-item-active': isActive('/links') }]}>Links</a>
-                    <a href="/about" class:list={['nav-item', { 'nav-item-active': isActive('/about') }]}>About</a>
+                    <a href={BASE} class:list={['nav-item', { 'nav-item-active': isActive('/') }]}>Home</a>
+                    <a href={withBase('blog/')} class:list={['nav-item', { 'nav-item-active': isActive('/blog') }]}>Blog</a>
+                    <a href={withBase('tags/')} class:list={['nav-item', { 'nav-item-active': isActive('/tags') }]}>Tags</a>
+                    <a href={withBase('links/')} class:list={['nav-item', { 'nav-item-active': isActive('/links') }]}>Links</a>
+                    <a href={withBase('about/')} class:list={['nav-item', { 'nav-item-active': isActive('/about') }]}>About</a>
                 </div>
             </div>
             <div class="nav-right">
@@ -126,7 +137,7 @@ const isActive = (href: string) => {
                     <img src="https://img.danarnoux.com/misc/DanArnoux.webp" alt="Saika avatar">
                 </button>
 
-                <a href="https://github.com" target="_blank" class="icon-button" aria-label="GitHub">
+                <a href={BLOG_REPO_URL} target="_blank" class="icon-button" aria-label="GitHub">
                     <svg viewBox="0 0 24 24" class="icon" fill="currentColor">
                         <path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.1 1.8 1.1 1 .1 1.6.7 2 1.3.9.2 1.8.4 2.7.1.1-.7.4-1.3.7-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.1-3.2-.1-.3-.5-1.5.1-3.2 0 0 .9-.3 3.2 1.1a10.9 10.9 0 0 1 5.9 0c2.2-1.4 3.2-1.1 3.2-1.1.6 1.7.2 2.9.1 3.2.7.8 1.1 1.9 1.1 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A12 12 0 0 0 12 .3"></path>
                     </svg>
@@ -168,6 +179,6 @@ const isActive = (href: string) => {
     <div class="app-cursor" data-astro-transition-persist="app-cursor"></div>
 
     <!-- Main Script -->
-    <script is:inline src="/main.js"></script>
+    <script is:inline src={`${BASE}main.js`}></script>
 </body>
 </html>

@@ -370,8 +370,8 @@ git push -u origin main
 如果你是想直接参考我这套项目结构来学习，最快方式就是先把我的仓库 clone 到本地：
 
 ```
-git clone https://github.com/SaikaYumu/DansBlog.git
-cd DansBlog
+git clone https://github.com/SaikaYumu/SaikaBlog.git
+cd SaikaBlog
 npm install
 npm run dev
 ```
@@ -380,7 +380,7 @@ npm run dev
 
 项目地址也放在这里，方便你直接点开：
 
-[https://github.com/SaikaYumu/DansBlog](https://github.com/SaikaYumu/DansBlog)
+[https://github.com/SaikaYumu/SaikaBlog](https://github.com/SaikaYumu/SaikaBlog)
 
 如果这篇教程或这个项目对你有帮助，欢迎顺手点个 `Star`，这对我真的很有鼓励作用。
 
@@ -525,11 +525,11 @@ jobs:
    - `Production branch`: `main`
 6. 点击部署，等构建完成后先用 `xxx.pages.dev` 域名访问。
 
-第一次部署建议先别急着绑定自定义域名，先把默认域名验收跑通，排错成本最低。对于域名购买以及配置教程，请参考[如何注册一个cloudflare域名](https://saikayumu.github.io/DansBlog/blog/how-to-register-a-cloudflare-domain-cn/)，附带视频教程。
+第一次部署建议先别急着绑定自定义域名，先把默认域名验收跑通，排错成本最低。对于域名购买以及配置教程，请参考[如何注册一个cloudflare域名](https://saikayumu.github.io/SaikaBlog/blog/how-to-register-a-cloudflare-domain-cn/)，附带视频教程。
 
 ### 必踩坑：base 路径导致样式丢失（以及如何修）
 
-最常见现象是：页面能打开，但样式全没了，像一页蓝色链接的纯 HTML。根因通常是你之前给 GitHub Pages 写死了 `base: '/DansBlog/'`，Cloudflare 继续用这套路径后，资源地址就错了。
+最常见现象是：页面能打开，但样式全没了，像一页蓝色链接的纯 HTML。根因通常是你之前给 GitHub Pages 写死了 `base: '/SaikaBlog/'`，Cloudflare 继续用这套路径后，资源地址就错了。
 
 `astro.config.mjs` 推荐改成按环境自动切换：
 
@@ -539,7 +539,7 @@ import { defineConfig } from 'astro/config';
 const isCfPages = process.env.CF_PAGES === '1';
 const isGithubProd = !isCfPages && process.env.NODE_ENV === 'production';
 
-const base = isCfPages ? '/' : isGithubProd ? '/DansBlog/' : '/';
+const base = isCfPages ? '/' : isGithubProd ? '/SaikaBlog/' : '/';
 
 export default defineConfig({
   site: 'https://your-domain-or-pages-domain',
@@ -552,10 +552,10 @@ export default defineConfig({
 这段配置对应的行为是：
 
 - Cloudflare 构建（`CF_PAGES=1`）：`base = '/'`
-- GitHub Pages 生产构建：`base = '/DansBlog/'`
+- GitHub Pages 生产构建：`base = '/SaikaBlog/'`
 - 本地 `npm run dev`：`base = '/'`
 
-再补一个习惯：页面里尽量不要写死 `"/DansBlog"` 这类前缀，优先用 `import.meta.env.BASE_URL` 或相对路径，不然后面平台一换就炸。
+再补一个习惯：页面里尽量不要写死 `"/SaikaBlog"` 这类前缀，优先用 `import.meta.env.BASE_URL` 或相对路径，不然后面平台一换就炸。
 
 ### 验收方法（本地模拟 + 线上检查）
 
@@ -578,13 +578,13 @@ npm run build
 npx astro preview
 ```
 
-然后用 `http://localhost:4321/DansBlog/` 这类路径做一次回归检查，确认两边都兼容。（PowerShell 可用 `$env:CF_PAGES='1'` 这种写法，但这里默认按 CMD 流程走。）
+然后用 `http://localhost:4321/SaikaBlog/` 这类路径做一次回归检查，确认两边都兼容。（PowerShell 可用 `$env:CF_PAGES='1'` 这种写法，但这里默认按 CMD 流程走。）
 
 线上验收（`pages.dev`）我会做这几步：
 
 1. 打开首页、文章页、标签页、分页页。
 2. 按 `F12` 打开 DevTools，在 Network 里过滤 `404`，结果应为 `0`。
-3. `View page source` 搜索 `"/DansBlog"`，Cloudflare 版本里不应该出现。
+3. `View page source` 搜索 `"/SaikaBlog"`，Cloudflare 版本里不应该出现。
 
 ### pages.dev 默认域名与自定义域名
 

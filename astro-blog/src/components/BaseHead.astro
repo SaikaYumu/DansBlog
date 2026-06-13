@@ -21,6 +21,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, image } = Astro.props;
 const BASE = import.meta.env.BASE_URL;
+const publicApiBase = import.meta.env.PUBLIC_API_BASE ?? '';
 // Branded share card (1200x630) is the default for Discord/Twitter/OG previews.
 const usesDefaultOgImage = !image;
 const ogImagePath = typeof image === 'string' ? image : image?.src ?? `${BASE}image/og-default.png`;
@@ -93,6 +94,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="google-site-verification" content="c9eLQFflOQPGAa5ykLn2PnyXDt5rup4VJNQe3P8hW7Y" />
+<meta name="blog-api-base" content={publicApiBase} />
 
 <!-- Open Graph / Facebook / Discord -->
 <meta property="og:type" content="website" />
@@ -140,11 +142,13 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 	(function() {
 		// Dynamically determine API base based on current host
 		const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-		const API_BASE = isLocalhost ? 'http://localhost:8787' : 'https://api.danarnoux.com';
+		const configuredApiBase = document.querySelector('meta[name="blog-api-base"]')?.getAttribute('content') || '';
+		const API_BASE = isLocalhost ? 'http://localhost:8787' : configuredApiBase;
 		const TOKEN_KEY = 'blog_token';
 
 		// Store on window
 		window.__API_BASE = API_BASE;
+		window.__AUTH_ENABLED = Boolean(API_BASE);
 		window.__TOKEN_KEY = TOKEN_KEY;
 
 		// Read token from URL hash
@@ -176,6 +180,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 
 		// Get current user
 		async function getCurrentUser() {
+			if (!API_BASE) return null;
 			const token = getAuthToken();
 			if (!token) return null;
 
@@ -215,7 +220,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		// Logout
 		async function logout() {
 			const token = getAuthToken();
-			if (!token) {
+			if (!API_BASE || !token) {
 				localStorage.removeItem(TOKEN_KEY);
 				return;
 			}
@@ -570,7 +575,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		{
 			const NAV_ORDER = { '': 0, blog: 1, tags: 2, links: 3, about: 4 };
 			const segmentFor = (url) => {
-				const parts = url.pathname.split('/').filter(Boolean).filter((p) => p !== 'DansBlog');
+				const parts = url.pathname.split('/').filter(Boolean).filter((p) => p !== 'SaikaBlog');
 				return parts[0] || '';
 			};
 

@@ -310,7 +310,7 @@ function initRouteViewTransitions() {
         const parts = url.pathname
             .split('/')
             .filter(Boolean)
-            .filter(part => part !== 'DansBlog');
+            .filter(part => part !== 'SaikaBlog');
         return parts[0] || '';
     };
 

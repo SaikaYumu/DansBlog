@@ -19,14 +19,14 @@ When moving a site from `*.pages.dev` to a custom domain, passing SEO ranking is
 
 Here's the scenario:
 - Source: `https://saika-blog.pages.dev`
-- Target: `https://saikayumu.github.io/DansBlog`
+- Target: `https://saikayumu.github.io/SaikaBlog`
 - Expected: Both browser and search engines receive 301 status code
 
 ## The Problem
 
 After configuring redirects, testing revealed:
 
-1. **Browser works fine** - Visiting `saika-blog.pages.dev/any-path` automatically redirects to `saikayumu.github.io/DansBlog/any-path`, seamless for users
+1. **Browser works fine** - Visiting `saika-blog.pages.dev/any-path` automatically redirects to `saikayumu.github.io/SaikaBlog/any-path`, seamless for users
 2. **GSC error** - Google Search Console reports many URLs returning non-301 status codes, migration verification fails
 3. **cURL test oddities** - Some tools detect status codes that don't match expectations
 
@@ -39,7 +39,7 @@ Very strange: user access works perfectly, but Google just won't acknowledge it.
 Tried configuring in `public/_redirects`:
 
 ```
-https://saika-blog.pages.dev/* https://saikayumu.github.io/DansBlog/:splat 301
+https://saika-blog.pages.dev/* https://saikayumu.github.io/SaikaBlog/:splat 301
 ```
 
 **Result**: Browser redirect works, but GSC still doesn't recognize it.
@@ -148,7 +148,7 @@ Add one rule:
 | Field | Value |
 |-------|-------|
 | Source URL | `https://saika-blog.pages.dev/*` |
-| Target URL | `https://saikayumu.github.io/DansBlog/<matched-path>` |
+| Target URL | `https://saikayumu.github.io/SaikaBlog/<matched-path>` |
 | Status | 301 (or use 302 for testing first) |
 | Preserve query string | Optional |
 | Subpath matching | ON |
@@ -232,7 +232,7 @@ Visit the original URL directly to confirm redirect works.
 ### 2. cURL Test
 ```bash
 curl -I https://saika-blog.pages.dev/blog/test
-# Should return 301 + Location: https://saikayumu.github.io/DansBlog/blog/test
+# Should return 301 + Location: https://saikayumu.github.io/SaikaBlog/blog/test
 ```
 
 ### 3. GSC Verification

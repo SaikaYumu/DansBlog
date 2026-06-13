@@ -79,12 +79,19 @@ const Heading = titleTag;
 			const roots = Array.from(document.querySelectorAll('[data-post-card-views-root]'));
 			if (!roots.length) return;
 
-			const apiBase = window.__API_BASE || 'https://api.danarnoux.com';
+			const apiBase = window.__API_BASE || '';
 			const uniqueKeys = [...new Set(
 				roots
 					.map((root) => root.getAttribute('data-post-card-views-root') || '')
 					.filter(Boolean)
 			)];
+
+			if (!apiBase) {
+				roots.forEach(function(root) {
+					root.querySelectorAll('[data-post-card-views]').forEach(function(node) { node.textContent = '0'; });
+				});
+				return;
+			}
 
 			try {
 				const response = await fetch(apiBase + '/api/views/batch?posts=' + encodeURIComponent(uniqueKeys.join(',')));

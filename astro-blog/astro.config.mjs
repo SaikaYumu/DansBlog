@@ -76,7 +76,7 @@ function remarkGitHubAlertFallback() {
 	};
 }
 
-const REPO_BASE = '/DansBlog/';
+const REPO_BASE = '/SaikaBlog/';
 const isCloudflarePages = Boolean(process.env.CF_PAGES);
 const isGitHubPages = Boolean(process.env.GITHUB_ACTIONS) || process.env.DEPLOY_TARGET === 'github-pages';
 const isProduction = process.env.NODE_ENV === 'production';

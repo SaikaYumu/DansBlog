@@ -1,4 +1,4 @@
-﻿---
+---
 
 title: "How to Build a Personal Blog Website"
 description: "Build a personal blog with Astro and Tailwind CSS, without dealing with your own server and domain setup from day one."
@@ -377,8 +377,8 @@ My recommendation: keep repository name simple and lowercase, which helps avoid 
 If you want to learn from my current project structure directly, quickest way:
 
 ```bash
-git clone https://github.com/SaikaYumu/DansBlog.git
-cd DansBlog
+git clone https://github.com/SaikaYumu/SaikaBlog.git
+cd SaikaBlog
 npm install
 npm run dev
 ```
@@ -387,7 +387,7 @@ After local startup, open `http://localhost:4321/`.
 
 Project link:
 
-[https://github.com/SaikaYumu/DansBlog](https://github.com/SaikaYumu/DansBlog)
+[https://github.com/SaikaYumu/SaikaBlog](https://github.com/SaikaYumu/SaikaBlog)
 
 If this tutorial or project helps you, I would really appreciate a `Star` on the repo.
 
@@ -542,9 +542,9 @@ My recommendation: validate everything on the default `pages.dev` domain first, 
 
 This is the one that gets almost everyone once.
 
-- GitHub Pages project sites usually live under a subpath like `/DansBlog/`.
+- GitHub Pages project sites usually live under a subpath like `/SaikaBlog/`.
 - Cloudflare Pages usually serves your site from root path `/`.
-- If `base` still points to `/DansBlog/`, your page loads as blue links / raw HTML with missing CSS/JS.
+- If `base` still points to `/SaikaBlog/`, your page loads as blue links / raw HTML with missing CSS/JS.
 
 Use an environment-based `base` switch in `astro.config.mjs`:
 
@@ -554,7 +554,7 @@ import { defineConfig } from 'astro/config';
 const isCfPages = process.env.CF_PAGES === '1';
 const isGithubProd = !isCfPages && process.env.NODE_ENV === 'production';
 
-const base = isCfPages ? '/' : isGithubProd ? '/DansBlog/' : '/';
+const base = isCfPages ? '/' : isGithubProd ? '/SaikaBlog/' : '/';
 
 export default defineConfig({
   site: 'https://your-domain-or-pages-domain',
@@ -567,10 +567,10 @@ export default defineConfig({
 Behavior of this setup:
 
 - Cloudflare build: `base = "/"`
-- GitHub Pages production build: `base = "/DansBlog/"`
+- GitHub Pages production build: `base = "/SaikaBlog/"`
 - Local dev: `base = "/"`
 
-Also avoid hardcoded `"/DansBlog"` in links/components. Prefer `import.meta.env.BASE_URL` or relative paths.
+Also avoid hardcoded `"/SaikaBlog"` in links/components. Prefer `import.meta.env.BASE_URL` or relative paths.
 
 ### How to Validate the Deployment
 
@@ -594,7 +594,7 @@ Online validation checklist:
 
 1. Open your `pages.dev` URL.
 2. Open DevTools -> `Network`, confirm 404 count is `0`.
-3. View page source and search for `"/DansBlog"`; it should not appear in Cloudflare deployment output.
+3. View page source and search for `"/SaikaBlog"`; it should not appear in Cloudflare deployment output.
 4. Test key routes: home page, article page, tag page, pagination.
 
 ### pages.dev Domain & Custom Domain
@@ -603,7 +603,7 @@ Online validation checklist:
 - Renaming the project usually changes the subdomain prefix.
 - If you want your own domain, you usually need to purchase one first.
 - Cloudflare Pages supports custom domain binding directly in project settings.
-- Regarding domain acquisition and setup, please consult the guide on **[How to Register a Cloudflare Domain](https://saikayumu.github.io/DansBlog/blog/how-to-register-a-cloudflare-domain-en/)**, which includes a video tutorial.
+- Regarding domain acquisition and setup, please consult the guide on **[How to Register a Cloudflare Domain](https://saikayumu.github.io/SaikaBlog/blog/how-to-register-a-cloudflare-domain-en/)**, which includes a video tutorial.
 
 ### Accessibility for International & Mainland China Users
 

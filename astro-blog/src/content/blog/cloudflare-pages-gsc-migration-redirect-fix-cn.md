@@ -19,14 +19,14 @@ tags: ["Cloudflare", "SEO", "GSC","guide", "CN"]
 
 本次场景：
 - 源站：`https://saika-blog.pages.dev`
-- 目标：`https://saikayumu.github.io/DansBlog`
+- 目标：`https://saikayumu.github.io/SaikaBlog`
 - 期望：浏览器和搜索引擎均返回 301 状态码
 
 ## 3. 问题现象
 
 配置重定向后，实际测试发现：
 
-1. **浏览器访问正常** - 输入 `saika-blog.pages.dev/any-path` 会自动跳转到 `saikayumu.github.io/DansBlog/any-path`，跳转过程无感知
+1. **浏览器访问正常** - 输入 `saika-blog.pages.dev/any-path` 会自动跳转到 `saikayumu.github.io/SaikaBlog/any-path`，跳转过程无感知
 2. **GSC 报错** - Google Search Console 提示大量 URL 返回非 301 状态码，无法完成迁移验证
 3. **cURL 测试异常** - 部分工具检测到的状态码与预期不符
 
@@ -39,7 +39,7 @@ tags: ["Cloudflare", "SEO", "GSC","guide", "CN"]
 尝试在 `public/_redirects` 中配置：
 
 ```
-https://saika-blog.pages.dev/* https://saikayumu.github.io/DansBlog/:splat 301
+https://saika-blog.pages.dev/* https://saikayumu.github.io/SaikaBlog/:splat 301
 ```
 
 **结果**：浏览器跳转正常，但 GSC 仍无法识别。
@@ -153,7 +153,7 @@ https://developers.cloudflare.com/pages/platform/how-pages-works/
 | 字段                  | 值                             |
 | --------------------- | ------------------------------ |
 | Source URL            | `https://saika-blog.pages.dev/*` |
-| Target URL            | `https://saikayumu.github.io/DansBlog/<matched-path>`     |
+| Target URL            | `https://saikayumu.github.io/SaikaBlog/<matched-path>`     |
 | Status                | 301（或先用 302 测试）         |
 | Preserve query string | 可选                           |
 | Subpath matching      | ON                             |
@@ -243,7 +243,7 @@ Bulk Redirects 与 _redirects 的本质区别：
 ### 6.2 cURL 测试
 ```bash
 curl -I https://saika-blog.pages.dev/blog/test
-# 应返回 301 + Location: https://saikayumu.github.io/DansBlog/blog/test
+# 应返回 301 + Location: https://saikayumu.github.io/SaikaBlog/blog/test
 ```
 
 ### 6.3 GSC 验证
